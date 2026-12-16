@@ -1,0 +1,501 @@
+period,cmdCode,cmdDesc,value,n_reporters
+2019,01,Animals; live,59247468.485999994,70
+2019,02,Meat and edible meat offal,367680984.72499996,41
+2019,03,"Fish and crustaceans, molluscs and other aquatic invertebrates",6266275590.147,91
+2019,04,"Dairy produce; birds' eggs; natural honey; edible products of animal origin, not elsewhere specified or included",236644183.932,51
+2019,05,Animal originated products; not elsewhere specified or included,151984265.259,62
+2019,06,"Trees and other plants, live; bulbs, roots and the like; cut flowers and ornamental foliage",4856528.029,30
+2019,07,Vegetables and certain roots and tubers; edible,473075081.251,93
+2019,08,"Fruit and nuts, edible; peel of citrus fruit or melons",171337650.91,57
+2019,09,"Coffee, tea, mate and spices",154726367.417,85
+2019,10,Cereals,7638530041.7,113
+2019,11,"Products of the milling industry; malt, starches, inulin, wheat gluten",303326711.225,85
+2019,12,"Oil seeds and oleaginous fruits; miscellaneous grains, seeds and fruit, industrial or medicinal plants; straw and fodder",1082404193.818,84
+2019,13,"Lac; gums, resins and other vegetable saps and extracts",14056920.624,39
+2019,14,Vegetable plaiting materials; vegetable products not elsewhere specified or included,27280748.536,29
+2019,15,Animal or vegetable fats and oils and their cleavage products; prepared animal fats; animal or vegetable waxes,2759085688.635,81
+2019,16,"Meat, fish or crustaceans, molluscs or other aquatic invertebrates; preparations thereof",253869978.492,61
+2019,17,Sugars and sugar confectionery,556171809.04,96
+2019,18,Cocoa and cocoa preparations,793979344.059,96
+2019,19,"Preparations of cereals, flour, starch or milk; pastrycooks' products",638080181.869,86
+2019,20,"Preparations of vegetables, fruit, nuts or other parts of plants",323478074.968,67
+2019,21,Miscellaneous edible preparations,699504060.223,110
+2019,22,"Beverages, spirits and vinegar",688445037.994,125
+2019,23,"Food industries, residues and wastes thereof; prepared animal fodder",1393988943.316,68
+2019,24,Tobacco and manufactured tobacco substitutes,494037120.341,71
+2019,25,"Salt; sulphur; earths, stone; plastering materials, lime and cement",1414295686.848,102
+2019,26,"Ores, slag and ash",4351069088.216,52
+2019,27,"Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",251554145726.572,125
+2019,28,"Inorganic chemicals; organic and inorganic compounds of precious metals; of rare earth metals, of radio-active elements and of isotopes",5664740252.007,131
+2019,29,Organic chemicals,3451624531.712,118
+2019,30,Pharmaceutical products,602739654.484,117
+2019,31,Fertilizers,10239379199.934,125
+2019,32,"Tanning or dyeing extracts; tannins and their derivatives; dyes, pigments and other colouring matter; paints, varnishes; putty, other mastics; inks",324079055.00699997,109
+2019,33,"Essential oils and resinoids; perfumery, cosmetic or toilet preparations",705699753.505,124
+2019,34,"Soap, organic surface-active agents; washing, lubricating, polishing or scouring preparations; artificial or prepared waxes, candles and similar articles, modelling pastes, dental waxes and dental preparations with a basis of plaster",491021331.24799997,112
+2019,35,Albuminoidal substances; modified starches; glues; enzymes,48767645.692,71
+2019,36,Explosives; pyrotechnic products; matches; pyrophoric alloys; certain combustible preparations,118537603.648,42
+2019,37,Photographic or cinematographic goods,9918461.357,41
+2019,38,Chemical products n.e.c.,919623519.512,125
+2019,39,Plastics and articles thereof,3113697280.324,135
+2019,40,Rubber and articles thereof,3498755260.837,135
+2019,41,Raw hides and skins (other than furskins) and leather,92226122.262,58
+2019,42,"Articles of leather; saddlery and harness; travel goods, handbags and similar containers; articles of animal gut (other than silk-worm gut)",35366153.371,106
+2019,43,Furskins and artificial fur; manufactures thereof,50629981.33,50
+2019,44,Wood and articles of wood; wood charcoal,10149158631.672,131
+2019,45,Cork and articles of cork,1449744.745,26
+2019,46,"Manufactures of straw, esparto or other plaiting materials; basketware and wickerwork",698437.429,25
+2019,47,Pulp of wood or other fibrous cellulosic material; recovered (waste and scrap) paper or paperboard,1349079652.991,65
+2019,48,"Paper and paperboard; articles of paper pulp, of paper or paperboard",2630339774.685,134
+2019,49,"Printed books, newspapers, pictures and other products of the printing industry; manuscripts, typescripts and plans",245542870.51000002,119
+2019,50,Silk,4663616.631,12
+2019,51,"Wool, fine or coarse animal hair; horsehair yarn and woven fabric",29262459.386,31
+2019,52,Cotton,64462974.611999996,62
+2019,53,Vegetable textile fibres; paper yarn and woven fabrics of paper yarn,19717975.988,59
+2019,54,Man-made filaments; strip and the like of man-made textile materials,74544332.28,61
+2019,55,Man-made staple fibres,66772827.058,52
+2019,56,"Wadding, felt and nonwovens, special yarns; twine, cordage, ropes and cables and articles thereof",165709353.275,75
+2019,57,Carpets and other textile floor coverings,10328359.665,69
+2019,58,"Fabrics; special woven fabrics, tufted textile fabrics, lace, tapestries, trimmings, embroidery",14272339.26,55
+2019,59,"Textile fabrics; impregnated, coated, covered or laminated; textile articles of a kind suitable for industrial use",70485857.057,68
+2019,60,Fabrics; knitted or crocheted,27463630.987,36
+2019,61,Apparel and clothing accessories; knitted or crocheted,177969231.072,103
+2019,62,Apparel and clothing accessories; not knitted or crocheted,247661017.505,107
+2019,63,"Textiles, made up articles; sets; worn clothing and worn textile articles; rags",116117670.934,108
+2019,64,Footwear; gaiters and the like; parts of such articles,248569054.556,103
+2019,65,Headgear and parts thereof,16610349.098,77
+2019,66,"Umbrellas, sun umbrellas, walking-sticks, seat sticks, whips, riding crops; and parts thereof",1093450.024,33
+2019,67,"Feathers and down, prepared; and articles made of feather or of down; artificial flowers; articles of human hair",3753640.706,62
+2019,68,"Stone, plaster, cement, asbestos, mica or similar materials; articles thereof",527169308.168,113
+2019,69,Ceramic products,319969044.03800005,101
+2019,70,Glass and glassware,797095641.335,119
+2019,71,"Natural, cultured pearls; precious, semi-precious stones; precious metals, metals clad with precious metal, and articles thereof; imitation jewellery; coin",18421836374.291,79
+2019,72,Iron and steel,20845309790.996002,116
+2019,73,Iron or steel articles,3374525121.3599997,135
+2019,74,Copper and articles thereof,4576104511.091,88
+2019,75,Nickel and articles thereof,3801392504.373,65
+2019,76,Aluminium and articles thereof,8370190707.659,107
+2019,78,Lead and articles thereof,199342953.922,52
+2019,79,Zinc and articles thereof,38586639.535000004,41
+2019,80,Tin; articles thereof,51667626.941,38
+2019,81,"Metals; n.e.c., cermets and articles thereof",1445940293.717,67
+2019,82,"Tools, implements, cutlery, spoons and forks, of base metal; parts thereof, of base metal",228772025.311,124
+2019,83,Metal; miscellaneous products of base metal,203725694.404,114
+2019,84,"Nuclear reactors, boilers, machinery and mechanical appliances; parts thereof",6218495073.57,151
+2019,85,"Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",3805648996.415,147
+2019,86,"Railway, tramway locomotives, rolling-stock and parts thereof; railway or tramway track fixtures and fittings and parts thereof; mechanical (including electro-mechanical) traffic signalling equipment of all kinds",941195664.964,63
+2019,87,"Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",3439693466.127,145
+2019,88,"Aircraft, spacecraft and parts thereof",1326098699.892,86
+2019,89,"Ships, boats and floating structures",343493980.754,63
+2019,90,"Optical, photographic, cinematographic, measuring, checking, medical or surgical instruments and apparatus; parts and accessories",1170743084.116,139
+2019,91,Clocks and watches and parts thereof,21931224.954,75
+2019,92,Musical instruments; parts and accessories of such articles,8568093.836,75
+2019,93,Arms and ammunition; parts and accessories thereof,143464714.577,60
+2019,94,"Furniture; bedding, mattresses, mattress supports, cushions and similar stuffed furnishings; lamps and lighting fittings, n.e.c.; illuminated signs, illuminated name-plates and the like; prefabricated buildings",653341197.11,116
+2019,95,"Toys, games and sports requisites; parts and accessories thereof",178522008.579,113
+2019,96,Miscellaneous manufactured articles,318275408.559,105
+2019,97,Works of art; collectors' pieces and antiques,722820540.504,72
+2019,99,Commodities not specified according to kind,4356527404.686,77
+2020,01,Animals; live,67660609.333,63
+2020,02,Meat and edible meat offal,736968448.371,44
+2020,03,"Fish and crustaceans, molluscs and other aquatic invertebrates",6033362508.712,88
+2020,04,"Dairy produce; birds' eggs; natural honey; edible products of animal origin, not elsewhere specified or included",265341753.801,48
+2020,05,Animal originated products; not elsewhere specified or included,137651952.04,57
+2020,06,"Trees and other plants, live; bulbs, roots and the like; cut flowers and ornamental foliage",4114800.393,35
+2020,07,Vegetables and certain roots and tubers; edible,545877535.846,86
+2020,08,"Fruit and nuts, edible; peel of citrus fruit or melons",208634079.387,58
+2020,09,"Coffee, tea, mate and spices",169402882.626,88
+2020,10,Cereals,9226459585.197,113
+2020,11,"Products of the milling industry; malt, starches, inulin, wheat gluten",289166687.336,86
+2020,12,"Oil seeds and oleaginous fruits; miscellaneous grains, seeds and fruit, industrial or medicinal plants; straw and fodder",1595188655.438,85
+2020,13,"Lac; gums, resins and other vegetable saps and extracts",13379934.32,44
+2020,14,Vegetable plaiting materials; vegetable products not elsewhere specified or included,23052884.137000002,26
+2020,15,Animal or vegetable fats and oils and their cleavage products; prepared animal fats; animal or vegetable waxes,3648409343.539,93
+2020,16,"Meat, fish or crustaceans, molluscs or other aquatic invertebrates; preparations thereof",268381008.984,65
+2020,17,Sugars and sugar confectionery,768131529.716,91
+2020,18,Cocoa and cocoa preparations,746809174.671,88
+2020,19,"Preparations of cereals, flour, starch or milk; pastrycooks' products",654156757.977,82
+2020,20,"Preparations of vegetables, fruit, nuts or other parts of plants",379713796.58100003,68
+2020,21,Miscellaneous edible preparations,705415743.64,108
+2020,22,"Beverages, spirits and vinegar",621221483.8989999,121
+2020,23,"Food industries, residues and wastes thereof; prepared animal fodder",1674348544.446,73
+2020,24,Tobacco and manufactured tobacco substitutes,495754022.367,77
+2020,25,"Salt; sulphur; earths, stone; plastering materials, lime and cement",1109559543.544,100
+2020,26,"Ores, slag and ash",5742481696.073,50
+2020,27,"Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",164100384589.073,126
+2020,28,"Inorganic chemicals; organic and inorganic compounds of precious metals; of rare earth metals, of radio-active elements and of isotopes",4405200318.225,126
+2020,29,Organic chemicals,2563793246.848,113
+2020,30,Pharmaceutical products,725931962.012,118
+2020,31,Fertilizers,8745689047.161,128
+2020,32,"Tanning or dyeing extracts; tannins and their derivatives; dyes, pigments and other colouring matter; paints, varnishes; putty, other mastics; inks",315225311.179,104
+2020,33,"Essential oils and resinoids; perfumery, cosmetic or toilet preparations",781769661.264,114
+2020,34,"Soap, organic surface-active agents; washing, lubricating, polishing or scouring preparations; artificial or prepared waxes, candles and similar articles, modelling pastes, dental waxes and dental preparations with a basis of plaster",538670927.997,107
+2020,35,Albuminoidal substances; modified starches; glues; enzymes,50412389.521,71
+2020,36,Explosives; pyrotechnic products; matches; pyrophoric alloys; certain combustible preparations,101425049.142,50
+2020,37,Photographic or cinematographic goods,8168227.363,36
+2020,38,Chemical products n.e.c.,877438588.029,120
+2020,39,Plastics and articles thereof,3930933858.196,133
+2020,40,Rubber and articles thereof,3083184056.392,131
+2020,41,Raw hides and skins (other than furskins) and leather,59934295.629,51
+2020,42,"Articles of leather; saddlery and harness; travel goods, handbags and similar containers; articles of animal gut (other than silk-worm gut)",28372722.85,99
+2020,43,Furskins and artificial fur; manufactures thereof,39023580.454,41
+2020,44,Wood and articles of wood; wood charcoal,9352824432.367,126
+2020,45,Cork and articles of cork,1215935.259,33
+2020,46,"Manufactures of straw, esparto or other plaiting materials; basketware and wickerwork",810037.966,26
+2020,47,Pulp of wood or other fibrous cellulosic material; recovered (waste and scrap) paper or paperboard,1208098506.551,61
+2020,48,"Paper and paperboard; articles of paper pulp, of paper or paperboard",2524681126.4639997,136
+2020,49,"Printed books, newspapers, pictures and other products of the printing industry; manuscripts, typescripts and plans",199424163.37,117
+2020,50,Silk,1849754.5899999999,22
+2020,51,"Wool, fine or coarse animal hair; horsehair yarn and woven fabric",18403201.505,46
+2020,52,Cotton,62124800.056,61
+2020,53,Vegetable textile fibres; paper yarn and woven fabrics of paper yarn,9544182.609,60
+2020,54,Man-made filaments; strip and the like of man-made textile materials,58817115.035,63
+2020,55,Man-made staple fibres,61714422.489,46
+2020,56,"Wadding, felt and nonwovens, special yarns; twine, cordage, ropes and cables and articles thereof",180597389.393,86
+2020,57,Carpets and other textile floor coverings,21476567.445,67
+2020,58,"Fabrics; special woven fabrics, tufted textile fabrics, lace, tapestries, trimmings, embroidery",13881927.704,64
+2020,59,"Textile fabrics; impregnated, coated, covered or laminated; textile articles of a kind suitable for industrial use",67854398.101,77
+2020,60,Fabrics; knitted or crocheted,30661538.653,42
+2020,61,Apparel and clothing accessories; knitted or crocheted,159287686.713,110
+2020,62,Apparel and clothing accessories; not knitted or crocheted,228184128.96800002,109
+2020,63,"Textiles, made up articles; sets; worn clothing and worn textile articles; rags",174418666.431,108
+2020,64,Footwear; gaiters and the like; parts of such articles,212825288.98499998,93
+2020,65,Headgear and parts thereof,13135456.874,77
+2020,66,"Umbrellas, sun umbrellas, walking-sticks, seat sticks, whips, riding crops; and parts thereof",788036.455,35
+2020,67,"Feathers and down, prepared; and articles made of feather or of down; artificial flowers; articles of human hair",4280885.277,59
+2020,68,"Stone, plaster, cement, asbestos, mica or similar materials; articles thereof",514904754.219,103
+2020,69,Ceramic products,292761417.77099997,94
+2020,70,Glass and glassware,699837006.542,116
+2020,71,"Natural, cultured pearls; precious, semi-precious stones; precious metals, metals clad with precious metal, and articles thereof; imitation jewellery; coin",33818694984.084,80
+2020,72,Iron and steel,18052786218.809002,114
+2020,73,Iron or steel articles,2558931894.236,130
+2020,74,Copper and articles thereof,5441089331.624001,94
+2020,75,Nickel and articles thereof,2973320340.12,62
+2020,76,Aluminium and articles thereof,7450107203.63,102
+2020,78,Lead and articles thereof,189428112.171,49
+2020,79,Zinc and articles thereof,11504131.839,35
+2020,80,Tin; articles thereof,11269165.087,29
+2020,81,"Metals; n.e.c., cermets and articles thereof",1067037062.749,68
+2020,82,"Tools, implements, cutlery, spoons and forks, of base metal; parts thereof, of base metal",209189465.987,124
+2020,83,Metal; miscellaneous products of base metal,217564755.43,107
+2020,84,"Nuclear reactors, boilers, machinery and mechanical appliances; parts thereof",5334109625.877,145
+2020,85,"Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",3286018578.933,143
+2020,86,"Railway, tramway locomotives, rolling-stock and parts thereof; railway or tramway track fixtures and fittings and parts thereof; mechanical (including electro-mechanical) traffic signalling equipment of all kinds",661017661.3149999,58
+2020,87,"Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",2395403980.57,138
+2020,88,"Aircraft, spacecraft and parts thereof",822851075.477,83
+2020,89,"Ships, boats and floating structures",487777990.556,59
+2020,90,"Optical, photographic, cinematographic, measuring, checking, medical or surgical instruments and apparatus; parts and accessories",999694839.214,137
+2020,91,Clocks and watches and parts thereof,20895341.267,80
+2020,92,Musical instruments; parts and accessories of such articles,11382216.718,76
+2020,93,Arms and ammunition; parts and accessories thereof,206405505.329,60
+2020,94,"Furniture; bedding, mattresses, mattress supports, cushions and similar stuffed furnishings; lamps and lighting fittings, n.e.c.; illuminated signs, illuminated name-plates and the like; prefabricated buildings",608186921.393,113
+2020,95,"Toys, games and sports requisites; parts and accessories thereof",171764234.568,104
+2020,96,Miscellaneous manufactured articles,338408329.959,110
+2020,97,Works of art; collectors' pieces and antiques,58126628.16,72
+2020,99,Commodities not specified according to kind,3050289346.1349998,74
+2021,01,Animals; live,71057965.036,78
+2021,02,Meat and edible meat offal,1080497169.872,49
+2021,03,"Fish and crustaceans, molluscs and other aquatic invertebrates",7072505928.596,94
+2021,04,"Dairy produce; birds' eggs; natural honey; edible products of animal origin, not elsewhere specified or included",325294260.838,56
+2021,05,Animal originated products; not elsewhere specified or included,164519302.93400002,61
+2021,06,"Trees and other plants, live; bulbs, roots and the like; cut flowers and ornamental foliage",6770866.916,44
+2021,07,Vegetables and certain roots and tubers; edible,697603337.685,87
+2021,08,"Fruit and nuts, edible; peel of citrus fruit or melons",273526247.212,66
+2021,09,"Coffee, tea, mate and spices",212576779.51500002,87
+2021,10,Cereals,10109615971.125,116
+2021,11,"Products of the milling industry; malt, starches, inulin, wheat gluten",490075602.631,102
+2021,12,"Oil seeds and oleaginous fruits; miscellaneous grains, seeds and fruit, industrial or medicinal plants; straw and fodder",1194613014.482,90
+2021,13,"Lac; gums, resins and other vegetable saps and extracts",13423842.293000001,50
+2021,14,Vegetable plaiting materials; vegetable products not elsewhere specified or included,19316857.669,28
+2021,15,Animal or vegetable fats and oils and their cleavage products; prepared animal fats; animal or vegetable waxes,4841087772.531,89
+2021,15,"Animal, vegetable or microbial fats and oils and their cleavage products; prepared edible fats; animal or vegetable waxes",60309522.473,1
+2021,16,"Meat, fish or crustaceans, molluscs or other aquatic invertebrates; preparations thereof",329317555.98800004,71
+2021,16,"Meat, fish, crustaceans, molluscs or other aquatic invertebrates, or insects; preparations thereof",4476636.647,1
+2021,17,Sugars and sugar confectionery,560078144.234,105
+2021,18,Cocoa and cocoa preparations,845466280.934,89
+2021,19,"Preparations of cereals, flour, starch or milk; pastrycooks' products",798048635.346,87
+2021,20,"Preparations of vegetables, fruit, nuts or other parts of plants",467672434.523,80
+2021,21,Miscellaneous edible preparations,934613171.934,120
+2021,22,"Beverages, spirits and vinegar",842238038.802,130
+2021,23,"Food industries, residues and wastes thereof; prepared animal fodder",2147323259.915,77
+2021,24,Tobacco and manufactured tobacco substitutes,548109948.357,76
+2021,24,"Tobacco and manufactured tobacco substitutes; products, whether or not containing nicotine, intended for inhalation without combustion; other nicotine containing products intended for the intake of nicotine into the human body",383338.315,1
+2021,25,"Salt; sulphur; earths, stone; plastering materials, lime and cement",1317535096.464,110
+2021,26,"Ores, slag and ash",8115932020.787,51
+2021,27,"Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",272683679532.095,128
+2021,28,"Inorganic chemicals; organic and inorganic compounds of precious metals; of rare earth metals, of radio-active elements and of isotopes",6423072452.211,136
+2021,29,Organic chemicals,3400344911.505,119
+2021,30,Pharmaceutical products,1799955609.26,126
+2021,31,Fertilizers,13710625509.721,127
+2021,32,"Tanning or dyeing extracts; tannins and their derivatives; dyes, pigments and other colouring matter; paints, varnishes; putty, other mastics; inks",318436934.033,108
+2021,33,"Essential oils and resinoids; perfumery, cosmetic or toilet preparations",992200927.727,122
+2021,34,"Soap, organic surface-active agents; washing, lubricating, polishing or scouring preparations; artificial or prepared waxes, candles and similar articles, modelling pastes, dental waxes and dental preparations with a basis of plaster",602577603.13,119
+2021,35,Albuminoidal substances; modified starches; glues; enzymes,59566789.038,86
+2021,36,Explosives; pyrotechnic products; matches; pyrophoric alloys; certain combustible preparations,104386945.735,51
+2021,37,Photographic or cinematographic goods,11254815.741,41
+2021,38,Chemical products n.e.c.,1036024656.105,123
+2021,39,Plastics and articles thereof,5923185822.726,141
+2021,40,Rubber and articles thereof,3839372042.053,130
+2021,41,Raw hides and skins (other than furskins) and leather,80239278.594,50
+2021,42,"Articles of leather; saddlery and harness; travel goods, handbags and similar containers; articles of animal gut (other than silk-worm gut)",44274696.069,112
+2021,43,Furskins and artificial fur; manufactures thereof,55004248.36,47
+2021,44,Wood and articles of wood; wood charcoal,12448139111.785,127
+2021,45,Cork and articles of cork,1320001.316,33
+2021,46,"Manufactures of straw, esparto or other plaiting materials; basketware and wickerwork",865159.311,34
+2021,47,Pulp of wood or other fibrous cellulosic material; recovered (waste and scrap) paper or paperboard,1543721954.103,62
+2021,48,"Paper and paperboard; articles of paper pulp, of paper or paperboard",3176347192.551,141
+2021,49,"Printed books, newspapers, pictures and other products of the printing industry; manuscripts, typescripts and plans",213623232.442,126
+2021,50,Silk,790269.171,23
+2021,51,"Wool, fine or coarse animal hair; horsehair yarn and woven fabric",23194173.724,49
+2021,52,Cotton,77653307.487,59
+2021,53,Vegetable textile fibres; paper yarn and woven fabrics of paper yarn,15517028.782,56
+2021,54,Man-made filaments; strip and the like of man-made textile materials,81256828.381,63
+2021,55,Man-made staple fibres,64416345.788,49
+2021,56,"Wadding, felt and nonwovens, special yarns; twine, cordage, ropes and cables and articles thereof",182783919.104,77
+2021,57,Carpets and other textile floor coverings,19006045.503,79
+2021,58,"Fabrics; special woven fabrics, tufted textile fabrics, lace, tapestries, trimmings, embroidery",15608421.934,63
+2021,59,"Textile fabrics; impregnated, coated, covered or laminated; textile articles of a kind suitable for industrial use",102478510.861,79
+2021,60,Fabrics; knitted or crocheted,39730860.034,49
+2021,61,Apparel and clothing accessories; knitted or crocheted,213010886.89699998,112
+2021,62,Apparel and clothing accessories; not knitted or crocheted,212081036.339,118
+2021,63,"Textiles, made up articles; sets; worn clothing and worn textile articles; rags",159395632.7,120
+2021,64,Footwear; gaiters and the like; parts of such articles,240641360.437,103
+2021,65,Headgear and parts thereof,17453762.295,89
+2021,66,"Umbrellas, sun umbrellas, walking-sticks, seat sticks, whips, riding crops; and parts thereof",1099583.768,49
+2021,67,"Feathers and down, prepared; and articles made of feather or of down; artificial flowers; articles of human hair",4248702.211,66
+2021,68,"Stone, plaster, cement, asbestos, mica or similar materials; articles thereof",622875292.1999999,112
+2021,69,Ceramic products,365653075.147,96
+2021,70,Glass and glassware,917641859.95,127
+2021,71,"Natural, cultured pearls; precious, semi-precious stones; precious metals, metals clad with precious metal, and articles thereof; imitation jewellery; coin",38023318983.988,89
+2021,72,Iron and steel,32008882933.857,116
+2021,73,Iron or steel articles,3415607954.818,135
+2021,74,Copper and articles thereof,8819088835.707,92
+2021,75,Nickel and articles thereof,4114809169.121,66
+2021,76,Aluminium and articles thereof,10373674481.748,107
+2021,78,Lead and articles thereof,267258622.808,57
+2021,79,Zinc and articles thereof,37786816.979,40
+2021,80,Tin; articles thereof,24288689.546,28
+2021,81,"Metals; n.e.c., cermets and articles thereof",922386195.509,75
+2021,82,"Tools, implements, cutlery, spoons and forks, of base metal; parts thereof, of base metal",282010081.445,128
+2021,83,Metal; miscellaneous products of base metal,265403714.093,119
+2021,84,"Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",32828990.961,1
+2021,84,"Nuclear reactors, boilers, machinery and mechanical appliances; parts thereof",6428833616.199,147
+2021,85,"Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",4148344476.113,149
+2021,86,"Railway, tramway locomotives, rolling-stock and parts thereof; railway or tramway track fixtures and fittings and parts thereof; mechanical (including electro-mechanical) traffic signalling equipment of all kinds",1193064483.156,63
+2021,87,"Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",3086821023.1940002,146
+2021,88,"Aircraft, spacecraft and parts thereof",1043310842.4909999,87
+2021,88,"Aircraft, spacecraft, and parts thereof",150792.61,1
+2021,89,"Ships, boats and floating structures",186507092.438,66
+2021,90,"Optical, photographic, cinematographic, measuring, checking, medical or surgical instruments and apparatus; parts and accessories",1189171586.896,144
+2021,91,Clocks and watches and parts thereof,19487674.483,84
+2021,92,Musical instruments; parts and accessories of such articles,13111021.404,76
+2021,93,Arms and ammunition; parts and accessories thereof,282069148.351,64
+2021,94,"Furniture; bedding, mattresses, mattress supports, cushions and similar stuffed furnishings; lamps and lighting fittings, n.e.c.; illuminated signs, illuminated name-plates and the like; prefabricated buildings",865966598.399,125
+2021,95,"Toys, games and sports requisites; parts and accessories thereof",211293754.074,112
+2021,96,Miscellaneous manufactured articles,393709333.865,118
+2021,97,Works of art; collectors' pieces and antiques,59049493.605,76
+2021,99,Commodities not specified according to kind,5665687361.813,70
+2022,01,Animals; live,58289448.780999996,64
+2022,02,Meat and edible meat offal,1173933299.75,46
+2022,03,"Fish and crustaceans, molluscs and other aquatic invertebrates",8147877814.616,89
+2022,04,"Dairy produce; birds' eggs; natural honey; edible products of animal origin, not elsewhere specified or included",350156252.556,50
+2022,05,Animal originated products; not elsewhere specified or included,161844559.735,59
+2022,06,"Trees and other plants, live; bulbs, roots and the like; cut flowers and ornamental foliage",5279925.160999999,38
+2022,07,Vegetables and certain roots and tubers; edible,783383971.864,81
+2022,08,"Fruit and nuts, edible; peel of citrus fruit or melons",312385798.726,60
+2022,09,"Coffee, tea, mate and spices",150354840.326,85
+2022,10,Cereals,10560269884.418,102
+2022,11,"Products of the milling industry; malt, starches, inulin, wheat gluten",558518126.725,104
+2022,12,"Oil seeds and oleaginous fruits; miscellaneous grains, seeds and fruit, industrial or medicinal plants; straw and fodder",1462644709.789,77
+2022,13,"Lac; gums, resins and other vegetable saps and extracts",8677158.95,45
+2022,14,Vegetable plaiting materials; vegetable products not elsewhere specified or included,53127780.975,25
+2022,15,Animal or vegetable fats and oils and their cleavage products; prepared animal fats; animal or vegetable waxes,772106523.984,16
+2022,15,"Animal, vegetable or microbial fats and oils and their cleavage products; prepared edible fats; animal or vegetable waxes",5481634742.425,73
+2022,16,"Meat, fish or crustaceans, molluscs or other aquatic invertebrates; preparations thereof",25972015.611,11
+2022,16,"Meat, fish, crustaceans, molluscs or other aquatic invertebrates, or insects; preparations thereof",262210789.45499998,53
+2022,17,Sugars and sugar confectionery,404243868.251,94
+2022,18,Cocoa and cocoa preparations,611795944.354,86
+2022,19,"Preparations of cereals, flour, starch or milk; pastrycooks' products",749532827.2199999,86
+2022,20,"Preparations of vegetables, fruit, nuts or other parts of plants",500754247.811,75
+2022,21,Miscellaneous edible preparations,741212827.92,115
+2022,22,"Beverages, spirits and vinegar",698126612.273,122
+2022,23,"Food industries, residues and wastes thereof; prepared animal fodder",2420801427.699,74
+2022,24,Tobacco and manufactured tobacco substitutes,49915548.319,13
+2022,24,"Tobacco and manufactured tobacco substitutes; products, whether or not containing nicotine, intended for inhalation without combustion; other nicotine containing products intended for the intake of nicotine into the human body",406357618.534,61
+2022,25,"Salt; sulphur; earths, stone; plastering materials, lime and cement",1093256912.675,94
+2022,26,"Ores, slag and ash",5512061957.712,46
+2022,27,"Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",384687744667.14,122
+2022,28,"Inorganic chemicals; organic and inorganic compounds of precious metals; of rare earth metals, of radio-active elements and of isotopes",6443212355.394,124
+2022,29,Organic chemicals,2963645648.408,108
+2022,30,Pharmaceutical products,737307232.878,117
+2022,31,Fertilizers,21505556863.461998,123
+2022,32,"Tanning or dyeing extracts; tannins and their derivatives; dyes, pigments and other colouring matter; paints, varnishes; putty, other mastics; inks",242046628.337,95
+2022,33,"Essential oils and resinoids; perfumery, cosmetic or toilet preparations",592425122.928,117
+2022,34,"Soap, organic surface-active agents; washing, lubricating, polishing or scouring preparations; artificial or prepared waxes, candles and similar articles, modelling pastes, dental waxes and dental preparations with a basis of plaster",469904760.031,111
+2022,35,Albuminoidal substances; modified starches; glues; enzymes,37651881.333000004,71
+2022,36,Explosives; pyrotechnic products; matches; pyrophoric alloys; certain combustible preparations,157352553.963,41
+2022,37,Photographic or cinematographic goods,2537467.364,36
+2022,38,Chemical products n.e.c.,854528710.086,117
+2022,39,Plastics and articles thereof,4108514635.947,132
+2022,40,Rubber and articles thereof,3036885923.705,130
+2022,41,Raw hides and skins (other than furskins) and leather,56436693.63999999,39
+2022,42,"Articles of leather; saddlery and harness; travel goods, handbags and similar containers; articles of animal gut (other than silk-worm gut)",26296922.337,103
+2022,43,Furskins and artificial fur; manufactures thereof,40968199.192,43
+2022,44,Wood and articles of wood; wood charcoal,9612205044.54,124
+2022,45,Cork and articles of cork,1371146.703,20
+2022,46,"Manufactures of straw, esparto or other plaiting materials; basketware and wickerwork",597181.624,30
+2022,47,Pulp of wood or other fibrous cellulosic material; recovered (waste and scrap) paper or paperboard,1687395924.5740001,60
+2022,48,"Paper and paperboard; articles of paper pulp, of paper or paperboard",2884756525.06,133
+2022,49,"Printed books, newspapers, pictures and other products of the printing industry; manuscripts, typescripts and plans",303470814.289,107
+2022,50,Silk,936522.027,19
+2022,51,"Wool, fine or coarse animal hair; horsehair yarn and woven fabric",9895316.588000001,38
+2022,52,Cotton,31766900.218999997,52
+2022,53,Vegetable textile fibres; paper yarn and woven fabrics of paper yarn,20506296.047,51
+2022,54,Man-made filaments; strip and the like of man-made textile materials,46171707.62,55
+2022,55,Man-made staple fibres,25379712.781,36
+2022,56,"Wadding, felt and nonwovens, special yarns; twine, cordage, ropes and cables and articles thereof",113562030.921,76
+2022,57,Carpets and other textile floor coverings,15405379.999,62
+2022,58,"Fabrics; special woven fabrics, tufted textile fabrics, lace, tapestries, trimmings, embroidery",5627724.06,63
+2022,59,"Textile fabrics; impregnated, coated, covered or laminated; textile articles of a kind suitable for industrial use",60568802.244,70
+2022,60,Fabrics; knitted or crocheted,12191511.734000001,33
+2022,61,Apparel and clothing accessories; knitted or crocheted,135205491.297,106
+2022,62,Apparel and clothing accessories; not knitted or crocheted,128477565.169,102
+2022,63,"Textiles, made up articles; sets; worn clothing and worn textile articles; rags",116614613.396,107
+2022,64,Footwear; gaiters and the like; parts of such articles,129112643.826,93
+2022,65,Headgear and parts thereof,10527444.308,69
+2022,66,"Umbrellas, sun umbrellas, walking-sticks, seat sticks, whips, riding crops; and parts thereof",455036.525,33
+2022,67,"Feathers and down, prepared; and articles made of feather or of down; artificial flowers; articles of human hair",4145451.503,60
+2022,68,"Stone, plaster, cement, asbestos, mica or similar materials; articles thereof",429024797.546,105
+2022,69,Ceramic products,274650139.51699996,95
+2022,70,Glass and glassware,703952610.576,113
+2022,71,"Natural, cultured pearls; precious, semi-precious stones; precious metals, metals clad with precious metal, and articles thereof; imitation jewellery; coin",27604543368.203,76
+2022,72,Iron and steel,23894527819.578,112
+2022,73,Iron or steel articles,2901794365.424,126
+2022,74,Copper and articles thereof,7912762438.937,81
+2022,75,Nickel and articles thereof,4992330179.965,57
+2022,76,Aluminium and articles thereof,10421363839.76,104
+2022,78,Lead and articles thereof,83559218.698,44
+2022,79,Zinc and articles thereof,79169481.934,39
+2022,80,Tin; articles thereof,18118060.044,22
+2022,81,"Metals; n.e.c., cermets and articles thereof",1131516070.2059999,67
+2022,82,"Tools, implements, cutlery, spoons and forks, of base metal; parts thereof, of base metal",163725556.331,121
+2022,83,Metal; miscellaneous products of base metal,165371532.773,105
+2022,84,"Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",3588027447.273,110
+2022,84,"Nuclear reactors, boilers, machinery and mechanical appliances; parts thereof",517593107.92399997,38
+2022,85,"Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",2587812756.012,148
+2022,86,"Railway, tramway locomotives, rolling-stock and parts thereof; railway or tramway track fixtures and fittings and parts thereof; mechanical (including electro-mechanical) traffic signalling equipment of all kinds",613738100.551,59
+2022,87,"Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",1394699225.253,140
+2022,88,"Aircraft, spacecraft and parts thereof",15658406.159000002,16
+2022,88,"Aircraft, spacecraft, and parts thereof",476645439.483,65
+2022,89,"Ships, boats and floating structures",104637021.39,52
+2022,90,"Optical, photographic, cinematographic, measuring, checking, medical or surgical instruments and apparatus; parts and accessories",747130277.448,137
+2022,91,Clocks and watches and parts thereof,13138007.055,72
+2022,92,Musical instruments; parts and accessories of such articles,4182050.593,63
+2022,93,Arms and ammunition; parts and accessories thereof,96339552.072,49
+2022,94,"Furniture; bedding, mattresses, mattress supports, cushions and similar stuffed furnishings; lamps and lighting fittings, n.e.c.; illuminated signs, illuminated name-plates and the like; prefabricated buildings",481565912.883,109
+2022,95,"Toys, games and sports requisites; parts and accessories thereof",124969802.536,103
+2022,96,Miscellaneous manufactured articles,279713778.961,109
+2022,97,Works of art; collectors' pieces and antiques,54824911.294,68
+2022,99,Commodities not specified according to kind,3590173315.549,61
+2023,01,Animals; live,118563533.236,65
+2023,02,Meat and edible meat offal,1234580149.186,45
+2023,03,"Fish and crustaceans, molluscs and other aquatic invertebrates",6373103291.356999,80
+2023,04,"Dairy produce; birds' eggs; natural honey; edible products of animal origin, not elsewhere specified or included",330147219.504,52
+2023,05,Animal originated products; not elsewhere specified or included,145510605.94,55
+2023,06,"Trees and other plants, live; bulbs, roots and the like; cut flowers and ornamental foliage",5986992.626,27
+2023,07,Vegetables and certain roots and tubers; edible,1532337099.112,85
+2023,08,"Fruit and nuts, edible; peel of citrus fruit or melons",139829955.894,49
+2023,09,"Coffee, tea, mate and spices",141864625.697,79
+2023,10,Cereals,14878595046.162,99
+2023,11,"Products of the milling industry; malt, starches, inulin, wheat gluten",565451929.342,88
+2023,12,"Oil seeds and oleaginous fruits; miscellaneous grains, seeds and fruit, industrial or medicinal plants; straw and fodder",1937815095.316,71
+2023,13,"Lac; gums, resins and other vegetable saps and extracts",7925257.207,45
+2023,14,Vegetable plaiting materials; vegetable products not elsewhere specified or included,22645293.101,25
+2023,15,Animal or vegetable fats and oils and their cleavage products; prepared animal fats; animal or vegetable waxes,90262046.149,7
+2023,15,"Animal, vegetable or microbial fats and oils and their cleavage products; prepared edible fats; animal or vegetable waxes",6135930117.504,75
+2023,16,"Meat, fish or crustaceans, molluscs or other aquatic invertebrates; preparations thereof",9374074.03,4
+2023,16,"Meat, fish, crustaceans, molluscs or other aquatic invertebrates, or insects; preparations thereof",221060852.037,55
+2023,17,Sugars and sugar confectionery,679818270.0810001,72
+2023,18,Cocoa and cocoa preparations,597026772.613,68
+2023,19,"Preparations of cereals, flour, starch or milk; pastrycooks' products",711515305.399,76
+2023,20,"Preparations of vegetables, fruit, nuts or other parts of plants",410992671.022,65
+2023,21,Miscellaneous edible preparations,706304410.167,103
+2023,22,"Beverages, spirits and vinegar",513789815.503,111
+2023,23,"Food industries, residues and wastes thereof; prepared animal fodder",2490547099.158,66
+2023,24,Tobacco and manufactured tobacco substitutes,289578.379,4
+2023,24,"Tobacco and manufactured tobacco substitutes; products, whether or not containing nicotine, intended for inhalation without combustion; other nicotine containing products intended for the intake of nicotine into the human body",282833195.325,50
+2023,25,"Salt; sulphur; earths, stone; plastering materials, lime and cement",892126307.074,86
+2023,26,"Ores, slag and ash",5329770360.7630005,36
+2023,27,"Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",267550094219.611,111
+2023,28,"Inorganic chemicals; organic and inorganic compounds of precious metals; of rare earth metals, of radio-active elements and of isotopes",5362517059.653,110
+2023,29,Organic chemicals,2105177641.3079998,98
+2023,30,Pharmaceutical products,682577556.977,103
+2023,31,Fertilizers,15914378168.707,108
+2023,32,"Tanning or dyeing extracts; tannins and their derivatives; dyes, pigments and other colouring matter; paints, varnishes; putty, other mastics; inks",245580935.884,86
+2023,33,"Essential oils and resinoids; perfumery, cosmetic or toilet preparations",414593262.375,101
+2023,34,"Soap, organic surface-active agents; washing, lubricating, polishing or scouring preparations; artificial or prepared waxes, candles and similar articles, modelling pastes, dental waxes and dental preparations with a basis of plaster",367643587.34499997,82
+2023,35,Albuminoidal substances; modified starches; glues; enzymes,34204369.373,56
+2023,36,Explosives; pyrotechnic products; matches; pyrophoric alloys; certain combustible preparations,160495601.401,29
+2023,37,Photographic or cinematographic goods,1385892.492,26
+2023,38,Chemical products n.e.c.,641475901.576,109
+2023,39,Plastics and articles thereof,2799980525.358,117
+2023,40,Rubber and articles thereof,1867114483.69,118
+2023,41,Raw hides and skins (other than furskins) and leather,22402954.832,29
+2023,42,"Articles of leather; saddlery and harness; travel goods, handbags and similar containers; articles of animal gut (other than silk-worm gut)",21240012.586999997,73
+2023,43,Furskins and artificial fur; manufactures thereof,43028739.893,34
+2023,44,Wood and articles of wood; wood charcoal,6331634586.701,102
+2023,45,Cork and articles of cork,2417913.668,22
+2023,46,"Manufactures of straw, esparto or other plaiting materials; basketware and wickerwork",683688.933,21
+2023,47,Pulp of wood or other fibrous cellulosic material; recovered (waste and scrap) paper or paperboard,1465421290.249,38
+2023,48,"Paper and paperboard; articles of paper pulp, of paper or paperboard",1928441852.886,105
+2023,49,"Printed books, newspapers, pictures and other products of the printing industry; manuscripts, typescripts and plans",189568143.039,109
+2023,50,Silk,452125.24199999997,13
+2023,51,"Wool, fine or coarse animal hair; horsehair yarn and woven fabric",4470920.73,25
+2023,52,Cotton,19159013.656999998,38
+2023,53,Vegetable textile fibres; paper yarn and woven fabrics of paper yarn,18282951.705000002,35
+2023,54,Man-made filaments; strip and the like of man-made textile materials,19492818.396,36
+2023,55,Man-made staple fibres,18492366.226,32
+2023,56,"Wadding, felt and nonwovens, special yarns; twine, cordage, ropes and cables and articles thereof",79568512.129,54
+2023,57,Carpets and other textile floor coverings,9070398.957,48
+2023,58,"Fabrics; special woven fabrics, tufted textile fabrics, lace, tapestries, trimmings, embroidery",5155630.007999999,55
+2023,59,"Textile fabrics; impregnated, coated, covered or laminated; textile articles of a kind suitable for industrial use",54514190.162999995,55
+2023,60,Fabrics; knitted or crocheted,13310669.209999999,27
+2023,61,Apparel and clothing accessories; knitted or crocheted,117176086.12099999,89
+2023,62,Apparel and clothing accessories; not knitted or crocheted,259152908.49100003,90
+2023,63,"Textiles, made up articles; sets; worn clothing and worn textile articles; rags",69214740.15699999,92
+2023,64,Footwear; gaiters and the like; parts of such articles,107913261.28199999,80
+2023,65,Headgear and parts thereof,9457252.676,73
+2023,66,"Umbrellas, sun umbrellas, walking-sticks, seat sticks, whips, riding crops; and parts thereof",722046.23,24
+2023,67,"Feathers and down, prepared; and articles made of feather or of down; artificial flowers; articles of human hair",4807666.09,60
+2023,68,"Stone, plaster, cement, asbestos, mica or similar materials; articles thereof",265568208.436,91
+2023,69,Ceramic products,195795865.014,77
+2023,70,Glass and glassware,397951513.013,97
+2023,71,"Natural, cultured pearls; precious, semi-precious stones; precious metals, metals clad with precious metal, and articles thereof; imitation jewellery; coin",25605219610.399,68
+2023,72,Iron and steel,16748273429.431,89
+2023,73,Iron or steel articles,2930427015.651,110
+2023,74,Copper and articles thereof,6039042640.929,66
+2023,75,Nickel and articles thereof,3241416446.076,57
+2023,76,Aluminium and articles thereof,8828342262.521,97
+2023,78,Lead and articles thereof,30799434.053,32
+2023,79,Zinc and articles thereof,26744852.099,24
+2023,80,Tin; articles thereof,7147444.033,15
+2023,81,"Metals; n.e.c., cermets and articles thereof",1075796225.703,63
+2023,82,"Tools, implements, cutlery, spoons and forks, of base metal; parts thereof, of base metal",110383617.175,106
+2023,83,Metal; miscellaneous products of base metal,117905207.056,92
+2023,84,"Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",4212284900.958,120
+2023,84,"Nuclear reactors, boilers, machinery and mechanical appliances; parts thereof",18534483.759,13
+2023,85,"Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",1928394485.965,133
+2023,86,"Railway, tramway locomotives, rolling-stock and parts thereof; railway or tramway track fixtures and fittings and parts thereof; mechanical (including electro-mechanical) traffic signalling equipment of all kinds",777114358.619,45
+2023,87,"Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",891272347.972,120
+2023,88,"Aircraft, spacecraft and parts thereof",5547910.6899999995,4
+2023,88,"Aircraft, spacecraft, and parts thereof",842667723.579,51
+2023,89,"Ships, boats and floating structures",124747119.458,39
+2023,90,"Optical, photographic, cinematographic, measuring, checking, medical or surgical instruments and apparatus; parts and accessories",526283948.06,127
+2023,91,Clocks and watches and parts thereof,9504510.566,64
+2023,92,Musical instruments; parts and accessories of such articles,2394970.847,59
+2023,93,Arms and ammunition; parts and accessories thereof,18184678.876,44
+2023,94,"Furniture; bedding, mattresses, mattress supports, cushions and similar stuffed furnishings; lamps and lighting fittings, n.e.c.; illuminated signs, illuminated name-plates and the like; prefabricated buildings",335153794.905,101
+2023,95,"Toys, games and sports requisites; parts and accessories thereof",90194573.34,84
+2023,96,Miscellaneous manufactured articles,230191568.34600002,97
+2023,97,Works of art; collectors' pieces and antiques,34360329.006000005,66
+2023,99,Commodities not specified according to kind,1501823462.363,51
