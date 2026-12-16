@@ -32,12 +32,15 @@ KEEP = {
 }
 
 
+MAX_ROWS = 100_000  # the API never returns more rows than this in one answer
+
+
 class ComtradeError(RuntimeError):
     pass
 
 
 def get_trade(
-    reporter: int | str,
+    reporter: int | str | None,
     period: int | str,
     flow: str = "M",
     partner: int | str = 0,
@@ -46,7 +49,8 @@ def get_trade(
 ) -> pd.DataFrame:
     """Ask Comtrade one question and return the answer as a table.
 
-    reporter: UN M49 code of the country (e.g. 204 = Benin)
+    reporter: UN M49 code of the country (e.g. 204 = Benin), several codes "204,566",
+              or None = every country of the world (used for mirror data)
     period:   year, e.g. 2023
     flow:     "M" imports or "X" exports
     partner:  0 = World (all partners), or a country code (643 = Russia)
@@ -63,6 +67,8 @@ def get_trade(
         "cmdCode": cmd,
         "includeDesc": "true",
     }
+    if reporter is None:
+        del params["reporterCode"]  # no reporter = all reporters
     headers = {"Ocp-Apim-Subscription-Key": get_api_key()}
     last = "unknown error"
     for attempt in range(1, retries + 1):
@@ -83,6 +89,8 @@ def get_trade(
         if payload.get("error"):
             raise ComtradeError(str(payload["error"])[:300])
         rows = payload.get("data") or []
+        if len(rows) >= MAX_ROWS:
+            raise ComtradeError(f"answer cut at {len(rows)} rows: ask a smaller question")
         df = pd.DataFrame(rows)
         return df[[c for c in KEEP if c in df.columns]] if not df.empty else df
     raise ComtradeError(f"gave up after {retries} attempts ({last})")

@@ -18,6 +18,7 @@ permissions:
 jobs:
   collect:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,11 +36,13 @@ jobs:
           case "$SCRIPT" in *[!A-Za-z0-9_.-]*) echo "Invalid script name"; exit 1;; esac
           python "scripts/$SCRIPT" | tee run_log.txt
       - name: Keep the log
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: log-${{ github.run_number }}
           path: run_log.txt
-      - name: Commit new data
+      - name: Commit new data  # also after a failure: keep the parts already collected
+        if: always()
         env:
           SCRIPT: ${{ inputs.script }}
         run: |
