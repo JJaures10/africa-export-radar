@@ -1,0 +1,11 @@
+product,hs,name_en,name_ru,name_fr,russia_rca
+cereals,10,Cereals,Зерновые,Céréales,3.74
+fuels,27,Mineral fuels,Минеральное топливо,Carburants,3.46
+fertilizers,31,Fertilizers,Удобрения,Engrais,4.99
+food_oils,15-21,Vegetable oils & food,Масла и продовольствие,Huiles et alimentaire,0.95
+iron_steel,72-73,Iron & steel,Чёрные металлы,Fer et acier,4.1
+wood_paper,44-48,Wood & paper,Древесина и бумага,Bois et papier,2.17
+chemicals,28-39,Chemicals & plastics,Химия и пластмассы,Chimie et plastiques,3.96
+machinery,84-85,Machinery & electronics,Машины и электроника,Machines et électronique,4.48
+vehicles,87,Vehicles,Транспортные средства,Véhicules,4.96
+pharma,30,Pharmaceuticals,Фармацевтика,Pharmacie,1.48
