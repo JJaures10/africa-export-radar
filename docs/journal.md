@@ -46,3 +46,15 @@ Une entrée par étape : ce qu'on a fait, pourquoi, ce qu'on a appris. Sert de b
 - **Manquants :** PIB et croissance pour l'Érythrée et le Soudan du Sud ; importations en % du PIB pour le Burundi, l'Érythrée, le Liberia, le Nigeria et le Soudan du Sud. Piste : recalculer ce dernier indicateur avec les importations Comtrade ÷ PIB.
 - **Écarts :** PIB par habitant de ≈ 260 $ (Burundi) à ≈ 16 600 $ (Seychelles) ; population de ≈ 0,1 M (Seychelles) à ≈ 219 M (Nigeria). On passera donc au logarithme : sur l'histogramme, la population brute est écrasée par quelques géants, alors qu'en log les pays s'étalent et deviennent comparables.
 - **Fin de la collecte :** toutes les données nécessaires à la НИРС sont maintenant dans `data/processed/`.
+
+## Étape 6 — Nettoyage et tableau final (16 déc. 2026)
+- **Résultat :** `data/processed/step06_dataset.csv`, 54 pays × 27 colonnes, sans valeur manquante (script `step06_build_dataset.py`, notebook `06_tableau_final.ipynb`).
+- **Décisions :**
+  1. période 2019–2023, moyenne des années disponibles ;
+  2. source directe si le pays a déclaré au moins 3 années sur 5 (43 pays), sinon miroir (11 pays : Algérie, Érythrée, Guinée, Guinée-Bissau, Guinée équatoriale, Libye, Soudan, Sierra Leone, Somalie, Soudan du Sud, Tchad) ;
+  3. 96 chapitres HS regroupés en 15 familles (`src/aer/products.py`). Les produits russes clés restent séparés : céréales, carburants, engrais, fer et acier, bois, huiles ;
+  4. importations en % du PIB recalculées pour tous les pays de la même façon (biens Comtrade ÷ PIB) ;
+  5. PIB par habitant et croissance manquants (Érythrée, Soudan du Sud) remplacés par la médiane des pays frontaliers, et signalés (`gdp_imputed`).
+- **Erreur évitée :** un premier essai complétait le PIB avec les pays aux importations les plus semblables, ce qui donnait ≈ 2 100 $/hab. à l'Érythrée, une valeur invraisemblable. La structure des importations ne dit presque rien du niveau de revenu ; les voisins géographiques donnent ≈ 910 $.
+- **Contrôles automatiques :** 54 lignes, parts qui totalisent 100 %, aucune valeur manquante, chaque chapitre HS rattaché à une famille. Le dernier contrôle a d'ailleurs détecté une erreur dans la table de correspondance.
+- **Points à surveiller pour le clustering :** quelques valeurs extrêmes, dues à des achats rares et coûteux (navires, avions) ou à des flux de diamants et d'or : véhicules et transport aux Seychelles et en Gambie, métaux et minéraux au Botswana, carburants au Cap-Vert, alimentation en Somalie.
