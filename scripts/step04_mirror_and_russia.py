@@ -47,6 +47,7 @@ def ask(label: str, **kw) -> pd.DataFrame:
 
 
 def sum_by_chapter(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.assign(period=df["period"].astype(int))  # the API returns years as text
     return (df.groupby(["period", "cmdCode", "cmdDesc"])
               .agg(value=("primaryValue", "sum"), n_reporters=("reporterCode", "nunique"))
               .reset_index())
@@ -103,24 +104,4 @@ world = sum_by_chapter(pd.concat([p for p in parts if not p.empty], ignore_index
 world.to_csv(DATA_PROCESSED / "step04_world_exports.csv", index=False)
 print(f"  saved step04_world_exports.csv ({len(world):,} rows)\n")
 
-# ---------- Check: direct vs mirror ----------
-print("Check — direct declarations vs mirror (total imports, bn USD)")
-direct = pd.read_csv(DATA_PROCESSED / "step03_imports_direct.csv")
-rows = []
-for iso in check:
-    for y in YEARS:
-        d = direct[(direct["iso3"] == iso) & (direct["period"] == y)]["primaryValue"].sum()
-        m = mirror[(mirror["iso3"] == iso) & (mirror["period"] == y)]["value"].sum()
-        if d and m:
-            # same chapters in both: how similar is the import STRUCTURE?
-            a = (direct[(direct["iso3"] == iso) & (direct["period"] == y)]
-                 .set_index("cmdCode")["primaryValue"])
-            b = mirror[(mirror["iso3"] == iso) & (mirror["period"] == y)].set_index(
-                "cmdCode")["value"]
-            a, b = a.align(b, fill_value=0)
-            rows.append({"iso3": iso, "year": y, "direct_bn": d / 1e9, "mirror_bn": m / 1e9,
-                         "gap_pct": 100 * (m - d) / d,
-                         "share_correlation": (a / a.sum()).corr(b / b.sum())})
-comp = pd.DataFrame(rows).round(3)
-comp.to_csv(DATA_PROCESSED / "step04_direct_vs_mirror.csv", index=False)
-print(comp.to_string(index=False))
+print("Next: python scripts/step04b_compare_direct_mirror.py")
