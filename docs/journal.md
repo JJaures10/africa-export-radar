@@ -25,3 +25,18 @@ Une entrée par étape : ce qu'on a fait, pourquoi, ce qu'on a appris. Sert de b
   - 2019–2023 est la période la mieux couverte (41 à 43 pays par an) ; 2024 est incomplète (38 pays) ;
   - cas particuliers : Algérie (2024 seulement), Libye (2019 seulement), Djibouti (2021–2023), Ghana (2020 manquant).
 - **Décision à prendre :** compléter les pays manquants avec les données miroir (exportations déclarées par leurs partenaires).
+
+## Étape 4 — Données miroir et exportations russes (16 déc. 2026)
+- **Collecté (2019–2023)** :
+  - importations miroir pour 13 pays aux déclarations manquantes, plus 3 pays de contrôle (Bénin, Kenya, Afrique du Sud) : `step04_mirror_imports.csv` ;
+  - Russie → Afrique, déclaré par les importateurs africains (44 pays) : `step04_russia_to_africa.csv` ;
+  - Russie → monde, en miroir (66 à 86 pays déclarants selon l'année) : `step04_russia_to_world.csv` ;
+  - exportations mondiales par chapitre (dénominateur du RCA) : `step04_world_exports.csv`.
+- **Fiabilité du miroir** (`step04b_compare_direct_mirror.py`, notebook `04_miroir_et_russie.ipynb`) :
+  - Kenya et Afrique du Sud : écart moyen de 10 % et -2 %, structure corrélée à 0,89 et 0,83 ;
+  - Bénin (+45 %), Djibouti (+55 %), Ghana (+24 %) : le miroir est plus élevé, effet probable du **transit** (marchandises réexpédiées vers le Nigeria, le Niger ou l'Éthiopie) ;
+  - Libye 2019 : corrélation de 1,00. Les chiffres « directs » sont probablement eux-mêmes une estimation de l'ONU à partir des partenaires (à vérifier).
+- **Décision :** données directes en priorité, miroir seulement pour les trous ; clustering sur les **parts** par produit plutôt que sur les montants.
+- **Russie → Afrique :** de 9,4 Md $ (2019) à 15,2 Md $ (2023). Carburants (≈ 4,6 Md $/an) et céréales (≈ 3,8 Md $/an) dominent, devant les engrais et l'acier (≈ 0,8 Md $/an chacun). Premier client : l'Égypte (≈ 4,3 Md $/an).
+- **Limite :** moins de pays ont déclaré leurs importations depuis la Russie pour 2023 (66 contre 86 en 2021). Le total « Russie → monde » de 2023 est donc sous-estimé.
+- **Bug corrigé :** l'API renvoie les années en texte. Les comparer à des nombres échoue en silence, d'où une conversion explicite.
