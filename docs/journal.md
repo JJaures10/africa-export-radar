@@ -40,3 +40,9 @@ Une entrée par étape : ce qu'on a fait, pourquoi, ce qu'on a appris. Sert de b
 - **Russie → Afrique :** de 9,4 Md $ (2019) à 15,2 Md $ (2023). Carburants (≈ 4,6 Md $/an) et céréales (≈ 3,8 Md $/an) dominent, devant les engrais et l'acier (≈ 0,8 Md $/an chacun). Premier client : l'Égypte (≈ 4,3 Md $/an).
 - **Limite :** moins de pays ont déclaré leurs importations depuis la Russie pour 2023 (66 contre 86 en 2021). Le total « Russie → monde » de 2023 est donc sous-estimé.
 - **Bug corrigé :** l'API renvoie les années en texte. Les comparer à des nombres échoue en silence, d'où une conversion explicite.
+
+## Étape 5 — Profil économique, Banque mondiale (16 déc. 2026)
+- **Indicateurs** (moyenne 2019–2023, API publique sans clé) : PIB par habitant, population, croissance du PIB, importations en % du PIB. Fichiers `step05_wdi.csv` et `step05_wdi_long.csv` ; notebook `05_banque_mondiale.ipynb`.
+- **Manquants :** PIB et croissance pour l'Érythrée et le Soudan du Sud ; importations en % du PIB pour le Burundi, l'Érythrée, le Liberia, le Nigeria et le Soudan du Sud. Piste : recalculer ce dernier indicateur avec les importations Comtrade ÷ PIB.
+- **Écarts :** PIB par habitant de ≈ 260 $ (Burundi) à ≈ 16 600 $ (Seychelles) ; population de ≈ 0,1 M (Seychelles) à ≈ 219 M (Nigeria). On passera donc au logarithme : sur l'histogramme, la population brute est écrasée par quelques géants, alors qu'en log les pays s'étalent et deviennent comparables.
+- **Fin de la collecte :** toutes les données nécessaires à la НИРС sont maintenant dans `data/processed/`.
