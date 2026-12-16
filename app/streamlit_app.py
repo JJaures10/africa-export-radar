@@ -203,7 +203,7 @@ with tab_map:
     left, right = st.columns([3, 2], gap="large")
     with left:
         fig = africa_map(df, geo, color_of, cname, t)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
         legend = "".join(f"<span class='chip' style='background:{color_of[i]}'>{label_of[i]}</span>"
                          for i in range(k))
         st.markdown(legend, unsafe_allow_html=True)
@@ -238,7 +238,7 @@ with tab_map:
         fig.update_layout(barmode="group", height=420, margin=dict(l=0, r=0, t=10, b=0),
                           xaxis_tickformat=".0%", legend=dict(orientation="h", y=-0.12),
                           paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
 # ---------------- groups ----------------
 with tab_groups:
@@ -264,7 +264,7 @@ with tab_groups:
         fig.update_layout(title=t["profile"], height=480, margin=dict(l=40, r=40, t=60, b=20),
                           polar=dict(radialaxis=dict(visible=True, tickformat=".1f")),
                           legend=dict(orientation="h", y=-0.08), paper_bgcolor="rgba(0,0,0,0)")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
 # ---------------- products ----------------
 with tab_products:
@@ -278,7 +278,7 @@ with tab_products:
                       paper_bgcolor="rgba(0,0,0,0)")
     fig.update_xaxes(side="bottom", title=None, tickangle=-30)
     fig.update_yaxes(title=None)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
     st.caption(t["fit_help"])
     r = rca.assign(label=rca[f"name_{lang}"]).sort_values("russia_rca")
     fig = px.bar(r, x="russia_rca", y="label", orientation="h", text="russia_rca",
@@ -288,7 +288,7 @@ with tab_products:
     fig.update_layout(title=t["rca_title"], height=400, showlegend=False,
                       margin=dict(l=0, r=0, t=50, b=0), xaxis_title="RCA", yaxis_title=None,
                       paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 # ---------------- method ----------------
 with tab_method:
@@ -305,7 +305,7 @@ with tab_method:
                           xaxis_title=f"PC1 ({res.explained[0]:.0%})",
                           yaxis_title=f"PC2 ({res.explained[1]:.0%})",
                           paper_bgcolor="rgba(0,0,0,0)")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     with right:
         q = res.scores
         fig = go.Figure()
@@ -319,11 +319,11 @@ with tab_method:
                           yaxis2=dict(title="Davies–Bouldin", overlaying="y", side="right"),
                           legend=dict(orientation="h", y=-0.2), margin=dict(l=0, r=0, t=50, b=0),
                           paper_bgcolor="rgba(0,0,0,0)")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     dend = ff.create_dendrogram(res.X, labels=df[cname].tolist(),
                                 linkagefun=lambda _: res.linkage,
                                 color_threshold=res.linkage[-(k - 1), 2])
     dend.update_layout(title=t["dendro_title"], height=460, margin=dict(l=0, r=0, t=50, b=120),
                        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
     dend.update_xaxes(tickangle=-60)
-    st.plotly_chart(dend, use_container_width=True)
+    st.plotly_chart(dend, width="stretch")
