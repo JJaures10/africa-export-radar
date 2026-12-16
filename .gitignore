@@ -1,0 +1,17 @@
+# Secrets — NEVER commit the real .env file
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.ipynb_checkpoints/
+.ruff_cache/
+.pytest_cache/
+
+# Raw API downloads stay local / in GitHub Actions artifacts
+data/raw/*
+!data/raw/.gitkeep
+
+.DS_Store
