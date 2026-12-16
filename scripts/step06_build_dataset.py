@@ -7,6 +7,7 @@ Decisions (see docs/journal.md):
 2. Source: direct declarations if the country declared at least 3 of the 5 years,
    otherwise mirror data (what partners declare exporting to it).
 3. 96 HS chapters -> 15 product families; shares of each family in total imports.
+   HS 71 (precious stones and metals) can be excluded with EXCLUDE_PRECIOUS (aer/products.py).
 4. Imports as % of GDP recomputed for every country from Comtrade (goods only),
    so the indicator is defined the same way everywhere and has no gaps.
 5. GDP per capita and growth missing for 2 countries (Eritrea, South Sudan): filled with
@@ -24,7 +25,7 @@ import pandas as pd
 
 from aer.config import DATA_PROCESSED
 from aer.countries import africa_table
-from aer.products import CHAPTER_TO_FAMILY, FAMILY_IDS
+from aer.products import CHAPTER_TO_FAMILY, EXCLUDED_CHAPTERS, FAMILY_IDS
 
 YEARS = range(2019, 2024)
 MIN_DIRECT_YEARS = 3
@@ -52,6 +53,7 @@ missing = set(africa.index) - set(imports["iso3"])
 assert not missing, f"no import data at all for {missing}"
 
 # ---------- 3. average over the years, group chapters into families, compute shares ----------
+imports = imports[~imports["cmdCode"].isin(EXCLUDED_CHAPTERS)]
 imports["family"] = imports["cmdCode"].map(CHAPTER_TO_FAMILY)
 assert imports["family"].notna().all(), "unknown HS chapter"
 n_years = imports.groupby("iso3")["period"].nunique()

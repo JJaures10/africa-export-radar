@@ -58,3 +58,12 @@ Une entrée par étape : ce qu'on a fait, pourquoi, ce qu'on a appris. Sert de b
 - **Erreur évitée :** un premier essai complétait le PIB avec les pays aux importations les plus semblables, ce qui donnait ≈ 2 100 $/hab. à l'Érythrée, une valeur invraisemblable. La structure des importations ne dit presque rien du niveau de revenu ; les voisins géographiques donnent ≈ 910 $.
 - **Contrôles automatiques :** 54 lignes, parts qui totalisent 100 %, aucune valeur manquante, chaque chapitre HS rattaché à une famille. Le dernier contrôle a d'ailleurs détecté une erreur dans la table de correspondance.
 - **Points à surveiller pour le clustering :** quelques valeurs extrêmes, dues à des achats rares et coûteux (navires, avions) ou à des flux de diamants et d'or : véhicules et transport aux Seychelles et en Gambie, métaux et minéraux au Botswana, carburants au Cap-Vert, alimentation en Somalie.
+
+## Étape 7 — Exploration (16 déc. 2026)
+- **Décision sur HS 71 (pierres et métaux précieux) :** gardé pour l'instant, à la demande de Jean-Jaurès. Un interrupteur (`EXCLUDE_PRECIOUS` dans `src/aer/products.py`) permettra de comparer les groupes avec et sans ce chapitre à l'étape 8. Raison de vérifier : au Botswana, plaque tournante mondiale du tri des diamants bruts, HS 71 représente 28 à 35 % des importations (2019–2022), alors qu'il s'agit surtout de transit.
+- **Constats** (notebook `07_exploration.ipynb`) :
+  1. les familles ont des amplitudes très différentes (carburants de 1 à 43 %, engrais de 0 à 10 %), d'où la nécessité de standardiser avant le clustering ;
+  2. les corrélations entre familles sont modérées (≤ 0,5 en valeur absolue) : chaque famille apporte sa propre information. La pharmacie est moins présente dans les pays riches (-0,49 avec le log du PIB/hab.) ;
+  3. la richesse explique mal la part de l'alimentation (corrélation de -0,10) : la structure des importations apporte une information que le PIB seul ne donne pas, ce qui justifie le clustering ;
+  4. la Russie est un petit fournisseur de l'Afrique : part de marché médiane de 0,6 %, au-dessus de 5 % seulement au Burkina Faso (≈ 7 %) et au Sénégal (≈ 6 %) ;
+  5. valeurs extrêmes (z > 3) : Botswana (métaux), Djibouti (huiles), Malawi (engrais, papier), Seychelles et Gambie (véhicules), Lesotho (textiles), Somalie (alimentation).

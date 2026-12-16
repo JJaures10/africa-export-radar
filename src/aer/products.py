@@ -34,11 +34,19 @@ FAMILIES = {
               "Autres produits manufacturés"),
 }
 
-CHAPTER_TO_FAMILY = {ch: fam for fam, (chs, *_) in FAMILIES.items() for ch in chs}
+# Switch, decided at step 8: HS 71 (pearls, precious stones, gold, precious metals) may be
+# investment or transit flows rather than goods the country consumes (e.g. Botswana, world
+# hub for sorting rough diamonds: HS 71 = 28-35 % of its imports in 2019-2022).
+EXCLUDE_PRECIOUS = False  # kept for now; clustering will be compared with and without
+EXCLUDED_CHAPTERS = {71} if EXCLUDE_PRECIOUS else set()
+
+CHAPTER_TO_FAMILY = {ch: fam for fam, (chs, *_) in FAMILIES.items() for ch in chs
+                     if ch not in EXCLUDED_CHAPTERS}
 FAMILY_IDS = list(FAMILIES)
 
-# every HS chapter 1–99 (77 is reserved, unused) belongs to exactly one family
-assert set(range(1, 100)) <= set(CHAPTER_TO_FAMILY)
+# every HS chapter 1–99 belongs to exactly one family, or is explicitly excluded
+assert set(range(1, 100)) - EXCLUDED_CHAPTERS - {77} <= set(CHAPTER_TO_FAMILY)
+assert not EXCLUDED_CHAPTERS & set(CHAPTER_TO_FAMILY)
 
 
 def family_names(lang: str = "en") -> dict[str, str]:
