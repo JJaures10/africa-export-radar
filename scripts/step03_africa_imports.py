@@ -25,18 +25,34 @@ PAUSE_S = 1.5  # be polite with the free API
 countries = africa_table()
 frames, failures = [], []
 
-for i, c in enumerate(countries.itertuples(), 1):
+
+def fetch(c) -> pd.DataFrame | None:
     try:
         df = get_trade(reporter=c.m49, period=",".join(map(str, YEARS)), flow="M",
                        partner=0, cmd="AG2")
-        years = sorted(df["period"].unique()) if not df.empty else []
-        print(f"[{i:2}/54] {c.iso3} {c.name_en:<22} {len(df):4} rows  years: {years}")
-        if not df.empty:
-            frames.append(df.assign(iso3=c.iso3))
     except ComtradeError as e:
-        print(f"[{i:2}/54] {c.iso3} {c.name_en:<22} ERROR {e}")
-        failures.append(c.iso3)
-    time.sleep(PAUSE_S)
+        print(f"    {c.iso3} {c.name_en:<22} ERROR {e}")
+        return None
+    years = sorted(df["period"].unique()) if not df.empty else []
+    print(f"    {c.iso3} {c.name_en:<22} {len(df):4} rows  years: {years}")
+    return df.assign(iso3=c.iso3) if not df.empty else df
+
+
+todo = list(countries.itertuples())
+for round_ in (1, 2):  # second round = retry the countries that failed
+    if not todo:
+        break
+    print(f"Round {round_}: {len(todo)} countries")
+    failed = []
+    for c in todo:
+        df = fetch(c)
+        if df is None:
+            failed.append(c)
+        elif not df.empty:
+            frames.append(df)
+        time.sleep(PAUSE_S)
+    todo = failed
+failures = [c.iso3 for c in todo]
 
 data = pd.concat(frames, ignore_index=True)
 data["period"] = data["period"].astype(int)

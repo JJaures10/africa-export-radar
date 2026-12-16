@@ -42,7 +42,7 @@ def get_trade(
     flow: str = "M",
     partner: int | str = 0,
     cmd: str = "AG2",
-    retries: int = 3,
+    retries: int = 4,
 ) -> pd.DataFrame:
     """Ask Comtrade one question and return the answer as a table.
 
@@ -64,10 +64,17 @@ def get_trade(
         "includeDesc": "true",
     }
     headers = {"Ocp-Apim-Subscription-Key": get_api_key()}
+    last = "unknown error"
     for attempt in range(1, retries + 1):
-        r = requests.get(BASE_URL, params=params, headers=headers, timeout=60)
-        if r.status_code == 429:  # too many requests: wait and try again
-            time.sleep(10 * attempt)
+        try:
+            r = requests.get(BASE_URL, params=params, headers=headers, timeout=120)
+        except requests.RequestException as e:  # timeout, connection reset...
+            last = f"network error: {type(e).__name__}"
+            time.sleep(15 * attempt)  # wait longer after each failure
+            continue
+        if r.status_code == 429 or r.status_code >= 500:  # busy server: wait and retry
+            last = f"HTTP {r.status_code}"
+            time.sleep(15 * attempt)
             continue
         if r.status_code != 200:
             # never include the headers (they contain the key) in the error
@@ -78,4 +85,4 @@ def get_trade(
         rows = payload.get("data") or []
         df = pd.DataFrame(rows)
         return df[[c for c in KEEP if c in df.columns]] if not df.empty else df
-    raise ComtradeError("Too many requests (HTTP 429) — try again later")
+    raise ComtradeError(f"gave up after {retries} attempts ({last})")
