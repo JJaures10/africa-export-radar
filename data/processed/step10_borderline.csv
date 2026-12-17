@@ -1,0 +1,12 @@
+iso3,name_fr,cluster,membership,silhouette,margin
+AGO,Angola,2,fitted,-0.05,
+CAF,Centrafrique,2,fitted,0.07,
+TCD,Tchad,1,attached (mirror data),,0.19
+COG,Congo,2,fitted,0.1,
+CIV,Côte d'Ivoire,1,fitted,0.09,
+EGY,Égypte,2,fitted,0.07,
+GNB,Guinée-Bissau,1,attached (mirror data),,0.09
+LSO,Lesotho,2,fitted,0.06,
+NGA,Nigeria,2,fitted,0.02,
+SOM,Somalie,3,attached (mirror data),,0.0
+SSD,Soudan du Sud,2,attached (mirror data),,0.19

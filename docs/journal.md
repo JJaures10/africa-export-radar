@@ -104,3 +104,16 @@ Une entrée par étape : ce qu'on a fait, pourquoi, ce qu'on a appris. Sert de b
   3. **7 pays**, petits États insulaires et ports (Cap-Vert, Comores, Djibouti, Sao Tomé, Seychelles + Guinée équatoriale et Somalie rattachées) : alimentation ×2,4, huiles ×2,1, véhicules ×1,7 ; engrais ×0,1.
 - **Changements par rapport aux z-scores :** le Niger (auparavant à la frontière, silhouette -0,04) et l'Afrique de l'Ouest côtière (Bénin, Mauritanie, Gambie, Liberia) rejoignent le groupe 1 ; les îles forment leur propre groupe ; l'Égypte rejoint le groupe 2.
 - **Rattachements incertains** (marge < 0,25) : Tchad, Guinée-Bissau, Somalie, Soudan du Sud.
+
+## Étape 10 — Interprétation des groupes (17 déc. 2026)
+- **Noms** (`src/aer/groups.py`), en français, russe et anglais :
+  1. Marchés agricoles en développement — Развивающиеся аграрные рынки — Developing agrarian markets ;
+  2. Économies diversifiées à revenu intermédiaire — Диверсифицированные экономики со средним уровнем дохода — Diversified middle-income economies ;
+  3. Petits États insulaires et portuaires — Малые островные и портовые государства — Small island and port states.
+- **Chiffres clés** (`step10_groups.csv`, notebook `10_interpretation.ipynb`) :
+  - G1 : 30 pays, ≈ 830 M d'habitants, 195 Md $ d'importations/an, PIB/hab. médian ≈ 910 $. Premier fournisseur : la Chine (18 %). Russie : 1,6 % de part de marché, 10ᵉ fournisseur ;
+  - G2 : 17 pays, ≈ 560 M d'habitants, 417 Md $/an, PIB/hab. médian ≈ 3 700 $. Premier fournisseur : l'UE (30 %). Russie : 2,1 %, 9ᵉ fournisseur, dont 46 % des ventes vers la seule Égypte ;
+  - G3 : 7 pays, ≈ 22 M d'habitants, 15 Md $/an. Premiers fournisseurs : l'UE (30 %) et les Émirats (13 %). Russie : 0,1 %, quasi absente.
+- **Décalage clé pour l'étape 11 :** le G1 importe deux fois plus d'engrais que la moyenne, mais la Russie ne lui en vend que ≈ 0,4 Md $/an.
+- **Membres limites** (`step10_borderline.csv`) : Angola, Nigeria, Congo (pétroliers), Égypte (grand pays agricole à revenu intermédiaire), Centrafrique (aide internationale), Lesotho (union douanière avec l'Afrique du Sud), Côte d'Ivoire ; rattachements miroir incertains : Tchad, Guinée-Bissau, Somalie, Soudan du Sud.
+- **Texte russe** prêt pour le rapport : notebook 10, section 6.
