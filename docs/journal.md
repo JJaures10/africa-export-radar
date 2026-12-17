@@ -68,3 +68,13 @@ Une entrée par étape : ce qu'on a fait, pourquoi, ce qu'on a appris. Sert de b
   4. la Russie est un petit fournisseur de l'Afrique : part de marché médiane de 0,6 %, au-dessus de 5 % seulement au Burkina Faso (≈ 7 %) et au Sénégal (≈ 6 %) ;
   5. valeurs extrêmes (z > 3) : Botswana (métaux), Djibouti (huiles), Malawi (engrais, papier), Seychelles et Gambie (véhicules), Lesotho (textiles), Somalie (alimentation).
 - **Fournisseurs de l'Afrique** (ajout, script `step07b_suppliers.py`, 43 pays déclarants, 2019–2023) : Union européenne ≈ 25,5 %, Chine ≈ 17 %, Inde ≈ 6 %, États-Unis ≈ 5,6 %, Afrique du Sud ≈ 4,4 %, Émirats ≈ 3,9 %, Arabie saoudite ≈ 3,2 %, Turquie ≈ 2,6 %, **Russie ≈ 2,1 % (9ᵉ)**. Premier fournisseur : l'UE dans 24 pays, la Chine dans 9, l'Afrique du Sud dans 7 (ses voisins d'Afrique australe) ; des voisins africains dans 3 autres cas (Sénégal → Mali, Cameroun → Centrafrique, Côte d'Ivoire → Liberia).
+
+## Étape 8 — Préparation des variables (17 déc. 2026)
+- **Matrice de clustering :** 54 pays × 17 variables (`src/aer/features.py`, script `step08_features.py`, notebook `08_variables.ipynb`) :
+  - les 15 parts d'importation (cœur de la НИРС) ;
+  - le log du PIB par habitant (richesse) et le log de la population (taille).
+- **Écartées :** la croissance du PIB, trop perturbée par le COVID, et les importations en % du PIB, faussées par le transit.
+- **Transformations :** standardisation (z-score) de chaque variable, pour que les petites familles comme les engrais comptent autant que les grandes ; plafonnement à ±3 (12 valeurs concernées, dont Djibouti/huiles z = 5,9, Botswana/métaux z = 5,1, Malawi/papier z = 5,1).
+- **Deux versions :** avec et sans HS 71 (`step08_features.csv`, `step08_features_noprecious.csv`).
+- **ACP (diagnostic) :** 2 axes résument 37 % de l'information, il en faut 8 pour 80 %. L'information est répartie entre de nombreuses variables, ce qui justifie le clustering plutôt qu'une lecture graphique. L'axe 1 oppose l'alimentation et les véhicules aux intrants industriels (chimie, plastiques) ; l'axe 2 oppose les pays plus riches importateurs de machines aux importateurs de céréales, huiles et acier.
+- **Effet de HS 71 :** sans ce chapitre, les pays qui bougent le plus sont le Botswana (diamants), puis l'Ouganda et le Rwanda (probablement de l'or en transit). L'effet n'est donc pas limité à un seul pays.
