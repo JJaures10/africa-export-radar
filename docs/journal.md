@@ -1,119 +1,192 @@
-# Journal de recherche
+# Журнал исследования
 
-Une entrée par étape : ce qu'on a fait, pourquoi, ce qu'on a appris. Sert de base au rapport de НИРС.
+Для каждого этапа записаны выполненные действия, их обоснование и полученные результаты. Журнал служит основой отчёта по НИРС.
 
-## Étape 1 — Mise en place (16 déc. 2026)
-- **Fait :** structure du repo, maquette du dashboard (données fictives dans `data/mock/`), gestion de la clé API.
-- **Pourquoi la clé est un secret :** une clé API identifie le compte. Publiée sur GitHub, n'importe qui pourrait l'utiliser et épuiser le quota. Elle est donc lue depuis une variable d'environnement (`COMTRADE_API_KEY`), jamais écrite dans le code.
-- **Pourquoi GitHub Actions :** la collecte tourne sur un serveur de GitHub, avec la clé stockée dans les secrets du repo. N'importe qui peut relancer exactement la même collecte : c'est la reproductibilité attendue dans un travail de recherche.
+Термины на трёх языках приведены в `docs/glossary.md`.
 
-## Étape 2 — Premier appel à l'API Comtrade (16 déc. 2026)
-- **Question posée :** qu'a importé le Bénin (code M49 204) du monde entier (partenaire 0), par chapitre HS2, pour l'année la plus récente disponible ?
-- **Réponse :** 2024, 96 chapitres, 3,71 Md $ d'importations. Premiers postes : céréales (HS 10, 20,5 %), carburants (HS 27, 16,7 %), machines (HS 84, 8,8 %), matériel électrique (HS 85, 5,8 %), pharmacie (HS 30, 4,2 %).
-- **Appris :**
-  - une requête = un pays déclarant × une année × un sens (M/X) × un partenaire × des produits ;
-  - `partnerCode = 0` signifie « le monde entier » ;
-  - au niveau HS2, chaque ligne est un total (`isAggregate = True`) et le poids net n'est pas renseigné : on travaillera en valeur (US $) ;
-  - plusieurs postes où la Russie est forte (céréales, carburants, fer et acier, engrais) figurent déjà dans le top 10 du Bénin.
-- **Fichier :** `data/processed/step02_benin_imports.csv` (collecté par GitHub Actions, workflow « Collect data »).
+## Этап 1. Подготовка (16.12.2026)
+- **Выполнено:** создана структура репозитория, макет дашборда на тестовых данных (`data/mock/`), настроено хранение API-ключа.
+- **Хранение ключа.** API-ключ идентифицирует учётную запись. Опубликованный на GitHub ключ мог бы использовать кто угодно и исчерпать квоту. Поэтому код читает ключ из переменной окружения `COMTRADE_API_KEY`, а сам код ключа не содержит.
+- **GitHub Actions.** Сбор данных выполняется на сервере GitHub, ключ хранится в секретах репозитория. Любой исследователь может повторить сбор в тех же условиях, что обеспечивает воспроизводимость работы.
 
-## Étape 3 — Importations des 54 pays africains (16 déc. 2026)
-- **Collecte :** une requête par pays, années 2019–2024, chapitres HS2, partenaire « monde ». 23 968 lignes (`data/processed/step03_imports_direct.csv`).
-- **Incident :** une requête a expiré (le serveur de l'ONU n'a pas répondu). Le client réessaie maintenant automatiquement, avec une attente croissante, puis refait un second passage sur les pays en échec.
-- **Couverture** (`step03_coverage.csv`, notebook `03_couverture.ipynb`) :
-  - 45 pays sur 54 ont déclaré au moins une année ; 9 n'ont rien déclaré : Tchad, Guinée équatoriale, Érythrée, Guinée, Guinée-Bissau, Sierra Leone, Somalie, Soudan du Sud, Soudan ;
-  - 2019–2023 est la période la mieux couverte (41 à 43 pays par an) ; 2024 est incomplète (38 pays) ;
-  - cas particuliers : Algérie (2024 seulement), Libye (2019 seulement), Djibouti (2021–2023), Ghana (2020 manquant).
-- **Décision à prendre :** compléter les pays manquants avec les données miroir (exportations déclarées par leurs partenaires).
+## Этап 2. Первый запрос к API UN Comtrade (16.12.2026)
+- **Запрос:** импорт Бенина (код M49 204) из всех стран мира (партнёр 0) по главам ТН ВЭД (HS2) за последний доступный год.
+- **Результат:** данные за 2024 г., 96 глав, импорт 3,71 млрд долл. Крупнейшие статьи:
+  - зерновые (HS 10): 20,5 %;
+  - топливо (HS 27): 16,7 %;
+  - машины и оборудование (HS 84): 8,8 %;
+  - электрооборудование (HS 85): 5,8 %;
+  - фармацевтическая продукция (HS 30): 4,2 %.
+- **Выводы:**
+  - один запрос задаётся пятью параметрами: страна-декларант, год, направление потока (M/X), партнёр, товары;
+  - `partnerCode = 0` означает «весь мир»;
+  - на уровне HS2 каждая строка является итоговой (`isAggregate = True`), а вес нетто не указан. Анализ ведётся в стоимостном выражении (долл. США);
+  - в первую десятку статей импорта Бенина уже входят товары, по которым сильна Россия: зерно, топливо, чёрные металлы, удобрения.
+- **Файл:** `data/processed/step02_benin_imports.csv`.
 
-## Étape 4 — Données miroir et exportations russes (16 déc. 2026)
-- **Collecté (2019–2023)** :
-  - importations miroir pour 13 pays aux déclarations manquantes, plus 3 pays de contrôle (Bénin, Kenya, Afrique du Sud) : `step04_mirror_imports.csv` ;
-  - Russie → Afrique, déclaré par les importateurs africains (44 pays) : `step04_russia_to_africa.csv` ;
-  - Russie → monde, en miroir (66 à 86 pays déclarants selon l'année) : `step04_russia_to_world.csv` ;
-  - exportations mondiales par chapitre (dénominateur du RCA) : `step04_world_exports.csv`.
-- **Fiabilité du miroir** (`step04b_compare_direct_mirror.py`, notebook `04_miroir_et_russie.ipynb`) :
-  - Kenya et Afrique du Sud : écart moyen de 10 % et -2 %, structure corrélée à 0,89 et 0,83 ;
-  - Bénin (+45 %), Djibouti (+55 %), Ghana (+24 %) : le miroir est plus élevé, effet probable du **transit** (marchandises réexpédiées vers le Nigeria, le Niger ou l'Éthiopie) ;
-  - Libye 2019 : corrélation de 1,00. Les chiffres « directs » sont probablement eux-mêmes une estimation de l'ONU à partir des partenaires (à vérifier).
-- **Décision :** données directes en priorité, miroir seulement pour les trous ; clustering sur les **parts** par produit plutôt que sur les montants.
-- **Russie → Afrique :** de 9,4 Md $ (2019) à 15,2 Md $ (2023). Carburants (≈ 4,6 Md $/an) et céréales (≈ 3,8 Md $/an) dominent, devant les engrais et l'acier (≈ 0,8 Md $/an chacun). Premier client : l'Égypte (≈ 4,3 Md $/an).
-- **Limite :** moins de pays ont déclaré leurs importations depuis la Russie pour 2023 (66 contre 86 en 2021). Le total « Russie → monde » de 2023 est donc sous-estimé.
-- **Bug corrigé :** l'API renvoie les années en texte. Les comparer à des nombres échoue en silence, d'où une conversion explicite.
+## Этап 3. Импорт 54 стран Африки (16.12.2026)
+- **Сбор:** один запрос на страну; 2019–2024 гг.; главы HS2; партнёр «мир». Получено 23 968 строк (`step03_imports_direct.csv`).
+- **Сбой:** один запрос не получил ответа от сервера ООН. Теперь клиент автоматически повторяет запрос с нарастающей паузой, а затем выполняет второй проход по неудавшимся странам.
+- **Охват** (`step03_coverage.csv`, ноутбук `03_coverage.ipynb`):
+  - 45 из 54 стран представили данные хотя бы за один год;
+  - 9 стран не представили данных: Чад, Экваториальная Гвинея, Эритрея, Гвинея, Гвинея-Бисау, Сьерра-Леоне, Сомали, Южный Судан, Судан;
+  - лучше всего покрыт период 2019–2023 гг. (41–43 страны в год); данные за 2024 г. неполные (38 стран);
+  - особые случаи: Алжир (только 2024 г.), Ливия (только 2019 г.), Джибути (2021–2023 гг.), Гана (нет 2020 г.).
+- **Решение:** для недостающих стран использовать зеркальную статистику, то есть экспорт в эти страны, заявленный их партнёрами.
 
-## Étape 5 — Profil économique, Banque mondiale (16 déc. 2026)
-- **Indicateurs** (moyenne 2019–2023, API publique sans clé) : PIB par habitant, population, croissance du PIB, importations en % du PIB. Fichiers `step05_wdi.csv` et `step05_wdi_long.csv` ; notebook `05_banque_mondiale.ipynb`.
-- **Manquants :** PIB et croissance pour l'Érythrée et le Soudan du Sud ; importations en % du PIB pour le Burundi, l'Érythrée, le Liberia, le Nigeria et le Soudan du Sud. Piste : recalculer ce dernier indicateur avec les importations Comtrade ÷ PIB.
-- **Écarts :** PIB par habitant de ≈ 260 $ (Burundi) à ≈ 16 600 $ (Seychelles) ; population de ≈ 0,1 M (Seychelles) à ≈ 219 M (Nigeria). On passera donc au logarithme : sur l'histogramme, la population brute est écrasée par quelques géants, alors qu'en log les pays s'étalent et deviennent comparables.
-- **Fin de la collecte :** toutes les données nécessaires à la НИРС sont maintenant dans `data/processed/`.
+## Этап 4. Зеркальная статистика и экспорт России (16.12.2026)
+- **Собраны данные за 2019–2023 гг.:**
+  - зеркальный импорт 13 стран с пропусками и 3 контрольных стран (Бенин, Кения, ЮАР): `step04_mirror_imports.csv`;
+  - экспорт России в Африку по данным африканских импортёров (44 страны): `step04_russia_to_africa.csv`;
+  - экспорт России в мир по зеркальным данным (66–86 стран-декларантов в зависимости от года): `step04_russia_to_world.csv`;
+  - мировой экспорт по главам (знаменатель индекса RCA): `step04_world_exports.csv`.
+- **Надёжность зеркальных данных** (`step04b_compare_direct_mirror.py`, ноутбук `04_mirror_and_russia.ipynb`):
+  - Кения и ЮАР: зеркальные итоги отличаются от прямых на +10 % и −2 %, корреляция структуры 0,89 и 0,83;
+  - Бенин (+45 %), Джибути (+55 %) и Гана (+24 %): зеркальные значения выше прямых. Вероятная причина — **транзит**: товары переправляются в Нигерию, Нигер или Эфиопию;
+  - Ливия, 2019 г.: корреляция 1,00. Вероятно, «прямые» данные сами являются оценкой ООН по данным партнёров.
+- **Решение:**
+  - приоритет отдаётся прямым данным, зеркальные заполняют только пропуски;
+  - кластеризация проводится по **долям** товарных групп, а не по абсолютным объёмам.
+- **Экспорт России в Африку** вырос с 9,4 млрд долл. (2019 г.) до 15,2 млрд долл. (2023 г.):
+  - основные статьи: топливо (≈ 4,6 млрд долл. в год) и зерно (≈ 3,8 млрд);
+  - далее идут удобрения и сталь (≈ 0,8 млрд каждая);
+  - крупнейший покупатель — Египет (≈ 4,3 млрд долл. в год).
+- **Ограничение:** за 2023 г. импорт из России заявило меньше стран (66 против 86 в 2021 г.). Поэтому итог «Россия → мир» за 2023 г. занижен.
+- **Исправленная ошибка:** API возвращает годы в виде строк. Сравнение строк с числами молча давало пустой результат, поэтому добавлено явное преобразование типов.
 
-## Étape 6 — Nettoyage et tableau final (16 déc. 2026)
-- **Résultat :** `data/processed/step06_dataset.csv`, 54 pays × 27 colonnes, sans valeur manquante (script `step06_build_dataset.py`, notebook `06_tableau_final.ipynb`).
-- **Décisions :**
-  1. période 2019–2023, moyenne des années disponibles ;
-  2. source directe si le pays a déclaré au moins 3 années sur 5 (43 pays), sinon miroir (11 pays : Algérie, Érythrée, Guinée, Guinée-Bissau, Guinée équatoriale, Libye, Soudan, Sierra Leone, Somalie, Soudan du Sud, Tchad) ;
-  3. 96 chapitres HS regroupés en 15 familles (`src/aer/products.py`). Les produits russes clés restent séparés : céréales, carburants, engrais, fer et acier, bois, huiles ;
-  4. importations en % du PIB recalculées pour tous les pays de la même façon (biens Comtrade ÷ PIB) ;
-  5. PIB par habitant et croissance manquants (Érythrée, Soudan du Sud) remplacés par la médiane des pays frontaliers, et signalés (`gdp_imputed`).
-- **Erreur évitée :** un premier essai complétait le PIB avec les pays aux importations les plus semblables, ce qui donnait ≈ 2 100 $/hab. à l'Érythrée, une valeur invraisemblable. La structure des importations ne dit presque rien du niveau de revenu ; les voisins géographiques donnent ≈ 910 $.
-- **Contrôles automatiques :** 54 lignes, parts qui totalisent 100 %, aucune valeur manquante, chaque chapitre HS rattaché à une famille. Le dernier contrôle a d'ailleurs détecté une erreur dans la table de correspondance.
-- **Points à surveiller pour le clustering :** quelques valeurs extrêmes, dues à des achats rares et coûteux (navires, avions) ou à des flux de diamants et d'or : véhicules et transport aux Seychelles et en Gambie, métaux et minéraux au Botswana, carburants au Cap-Vert, alimentation en Somalie.
+## Этап 5. Экономический профиль: данные Всемирного банка (16.12.2026)
+- **Показатели:** средние за 2019–2023 гг., публичный API без ключа (`step05_wdi.csv`, ноутбук `05_world_bank.ipynb`):
+  - ВВП на душу населения;
+  - численность населения;
+  - темп роста ВВП;
+  - импорт в % ВВП.
+- **Пропуски:**
+  - ВВП и рост ВВП отсутствуют для Эритреи и Южного Судана;
+  - импорт в % ВВП отсутствует для Бурунди, Эритреи, Либерии, Нигерии и Южного Судана.
+- **Разброс:**
+  - ВВП на душу населения — от ≈ 260 долл. (Бурунди) до ≈ 16 600 долл. (Сейшелы);
+  - население — от ≈ 0,1 млн (Сейшелы) до ≈ 219 млн (Нигерия).
+  Поэтому для обеих переменных применяется **логарифм**: после него страны распределяются равномернее и становятся сопоставимыми.
 
-## Étape 7 — Exploration (16 déc. 2026)
-- **Décision sur HS 71 (pierres et métaux précieux) :** gardé pour l'instant, à la demande de Jean-Jaurès. Un interrupteur (`EXCLUDE_PRECIOUS` dans `src/aer/products.py`) permettra de comparer les groupes avec et sans ce chapitre à l'étape 8. Raison de vérifier : au Botswana, plaque tournante mondiale du tri des diamants bruts, HS 71 représente 28 à 35 % des importations (2019–2022), alors qu'il s'agit surtout de transit.
-- **Constats** (notebook `07_exploration.ipynb`) :
-  1. les familles ont des amplitudes très différentes (carburants de 1 à 43 %, engrais de 0 à 10 %), d'où la nécessité de standardiser avant le clustering ;
-  2. les corrélations entre familles sont modérées (≤ 0,5 en valeur absolue) : chaque famille apporte sa propre information. La pharmacie est moins présente dans les pays riches (-0,49 avec le log du PIB/hab.) ;
-  3. la richesse explique mal la part de l'alimentation (corrélation de -0,10) : la structure des importations apporte une information que le PIB seul ne donne pas, ce qui justifie le clustering ;
-  4. la Russie est un petit fournisseur de l'Afrique : part de marché médiane de 0,6 %, au-dessus de 5 % seulement au Burkina Faso (≈ 7 %) et au Sénégal (≈ 6 %) ;
-  5. valeurs extrêmes (z > 3) : Botswana (métaux), Djibouti (huiles), Malawi (engrais, papier), Seychelles et Gambie (véhicules), Lesotho (textiles), Somalie (alimentation).
-- **Fournisseurs de l'Afrique** (ajout, script `step07b_suppliers.py`, 43 pays déclarants, 2019–2023) : Union européenne ≈ 25,5 %, Chine ≈ 17 %, Inde ≈ 6 %, États-Unis ≈ 5,6 %, Afrique du Sud ≈ 4,4 %, Émirats ≈ 3,9 %, Arabie saoudite ≈ 3,2 %, Turquie ≈ 2,6 %, **Russie ≈ 2,1 % (9ᵉ)**. Premier fournisseur : l'UE dans 24 pays, la Chine dans 9, l'Afrique du Sud dans 7 (ses voisins d'Afrique australe) ; des voisins africains dans 3 autres cas (Sénégal → Mali, Cameroun → Centrafrique, Côte d'Ivoire → Liberia).
+## Этап 6. Очистка данных и итоговая таблица (16.12.2026)
+- **Результат:** `step06_dataset.csv` — 54 страны × 27 столбцов, без пропусков (скрипт `step06_build_dataset.py`, ноутбук `06_final_dataset.ipynb`).
+- **Решения:**
+  1. Период — 2019–2023 гг.; берётся среднее по доступным годам.
+  2. Источник данных:
+     - прямые данные, если страна отчиталась минимум за 3 года из 5 (43 страны);
+     - иначе зеркальные (11 стран: Алжир, Эритрея, Гвинея, Гвинея-Бисау, Экваториальная Гвинея, Ливия, Судан, Сьерра-Леоне, Сомали, Южный Судан, Чад).
+  3. 96 глав ТН ВЭД сведены в **15 товарных групп** (`src/aer/products.py`). Ключевые товары российского экспорта выделены отдельно: зерно, топливо, удобрения, чёрные металлы, лесоматериалы, масла.
+  4. Импорт в % ВВП пересчитан для всех стран единообразно: импорт товаров по Comtrade ÷ ВВП.
+  5. Пропуски ВВП (Эритрея, Южный Судан) заполнены медианой соседних стран и помечены признаком `gdp_imputed`.
+- **Предотвращённая ошибка:** первый вариант заполнял ВВП по странам с похожей структурой импорта. Для Эритреи получилось ≈ 2 100 долл. на душу, что неправдоподобно: структура импорта почти не отражает уровень дохода. Медиана географических соседей даёт ≈ 910 долл.
+- **Автоматические проверки:**
+  - в таблице 54 строки;
+  - сумма долей равна 100 %;
+  - пропусков нет;
+  - каждая глава ТН ВЭД отнесена к группе. Именно эта проверка выявила ошибку в таблице соответствия.
 
-## Étape 8 — Préparation des variables (17 déc. 2026)
-- **Matrice de clustering :** 54 pays × 17 variables (`src/aer/features.py`, script `step08_features.py`, notebook `08_variables.ipynb`) :
-  - les 15 parts d'importation (cœur de la НИРС) ;
-  - le log du PIB par habitant (richesse) et le log de la population (taille).
-- **Écartées :** la croissance du PIB, trop perturbée par le COVID, et les importations en % du PIB, faussées par le transit.
-- **Transformations :** standardisation (z-score) de chaque variable, pour que les petites familles comme les engrais comptent autant que les grandes ; plafonnement à ±3 (12 valeurs concernées, dont Djibouti/huiles z = 5,9, Botswana/métaux z = 5,1, Malawi/papier z = 5,1).
-- **Deux versions :** avec et sans HS 71 (`step08_features.csv`, `step08_features_noprecious.csv`).
-- **ACP (diagnostic) :** 2 axes résument 37 % de l'information, il en faut 8 pour 80 %. L'information est répartie entre de nombreuses variables, ce qui justifie le clustering plutôt qu'une lecture graphique. L'axe 1 oppose l'alimentation et les véhicules aux intrants industriels (chimie, plastiques) ; l'axe 2 oppose les pays plus riches importateurs de machines aux importateurs de céréales, huiles et acier.
-- **Effet de HS 71 :** sans ce chapitre, les pays qui bougent le plus sont le Botswana (diamants), puis l'Ouganda et le Rwanda (probablement de l'or en transit). L'effet n'est donc pas limité à un seul pays.
+## Этап 7. Разведочный анализ (16.12.2026)
+- **Глава 71 (драгоценные камни и металлы)** пока сохранена, сравнение вариантов с ней и без неё предусмотрено переключателем `EXCLUDE_PRECIOUS`. Причина проверки — Ботсвана: как мировой центр сортировки необработанных алмазов, она получает по главе 71 28–35 % импорта, и это преимущественно транзит.
+- **Выводы** (ноутбук `07_exploration.ipynb`):
+  1. Размах долей сильно различается: топливо — от 1 до 43 %, удобрения — от 0 до 10 %. Перед кластеризацией данные необходимо преобразовать.
+  2. Корреляции между группами умеренные (≤ 0,5 по модулю): каждая группа несёт собственную информацию. Доля фармацевтики ниже в более богатых странах (−0,49 с логарифмом ВВП на душу).
+  3. Уровень дохода слабо объясняет долю продовольствия (корреляция −0,10). Структура импорта содержит информацию, которой нет в ВВП, что обосновывает кластеризацию.
+  4. Россия — небольшой поставщик Африки: медианная доля рынка 0,6 %. Выше 5 % она только в Буркина-Фасо (≈ 7 %) и Сенегале (≈ 6 %).
+  5. Выбросы (z > 3): Ботсвана (металлы), Джибути (масла), Малави (удобрения, бумага), Сейшелы и Гамбия (транспортные средства), Лесото (текстиль), Сомали (продовольствие).
+- **Поставщики Африки** (скрипт `step07b_suppliers.py`; 43 страны-декларанта; 2019–2023 гг.):
 
-## Étape 9 — Clustering (17 déc. 2026)
-- **Biais du miroir découvert et corrigé.** Une première solution (sur les 54 pays) isolait un groupe « peu de carburants, beaucoup de textiles » qui contenait 8 des 11 pays en données miroir. La comparaison direct/miroir sur 5 pays de contrôle (Bénin, Djibouti, Ghana, Kenya, Afrique du Sud) a montré que le miroir **sous-estime les carburants** (coefficient médian de correction : 1,92) et les engrais (1,87), et **surestime les textiles** (0,28) et les « autres produits » (0,61). Explications probables : pétrole vendu via des négociants de pays tiers, destination finale non déclarée ; transit et commerce informel pour les biens de consommation.
-  - Correction (étape 6) : parts miroir × coefficient médian par famille, puis renormalisation (`step06_mirror_calibration.csv`). La Libye est exclue des contrôles : ses chiffres « directs » sont identiques au miroir (coefficients ≈ 1,00), ce sont des estimations de l'ONU.
-  - Standardisation (étape 8) calculée sur les seuls pays aux données directes.
-  - Clustering sur les **43 pays aux données directes** ; les 11 pays miroir sont ensuite **rattachés** au centre le plus proche, avec une marge de certitude (rattachement incertain si la marge est < 0,25 : Algérie, Érythrée, Libye).
-- **Choix de k** (`step09_k_selection.csv`, notebook `09_clustering.ipynb`) : **k = 3**. k = 2 est le plus stable (0,77) mais trop grossier (28 pays dans un groupe) ; k = 3 est le meilleur compromis : stabilité 0,54, accord k-means/Ward 0,80, accord sans HS 71 0,88, plus petit groupe de 11 pays. À partir de k = 4, la stabilité baisse et apparaissent des groupes de 1 à 4 pays formés autour de valeurs extrêmes (achats de navires ou d'avions).
-- **Méthode :** k-means avec 1 000 départs aléatoires (toujours la même solution, inertie 460,04, donc reproductible).
-- **Robustesse de la solution finale :** accord avec Ward 0,92 ; accord sans HS 71 **1,00**, ce qui clôt la question HS 71 : on le garde.
-- **Limite à écrire :** silhouettes faibles (≈ 0,12). Les pays forment un continuum ; les groupes sont des profils types, pas des blocs séparés.
-- **Les 3 groupes** (noms provisoires, interprétation à l'étape 10) :
-  1. 17 pays, plus riches ou plus intégrés (Afrique australe, Maghreb, pétroliers d'Afrique centrale) : machines et produits manufacturés au-dessus de la moyenne ; carburants, engrais et acier en dessous ;
-  2. 24 pays, grands pays en développement et plus peuplés : engrais, acier, plastiques, chimie, pharmacie ;
-  3. 13 pays, petits pays côtiers et insulaires : alimentation, céréales, carburants, véhicules ; peu de machines et de chimie.
+  | Поставщик | Доля импорта Африки |
+  |---|---|
+  | ЕС | ≈ 25,5 % |
+  | Китай | ≈ 17 % |
+  | Индия | ≈ 6 % |
+  | США | ≈ 5,6 % |
+  | ЮАР | ≈ 4,4 % |
+  | ОАЭ | ≈ 3,9 % |
+  | Саудовская Аравия | ≈ 3,2 % |
+  | Турция | ≈ 2,6 % |
+  | **Россия (9-е место)** | **≈ 2,1 %** |
 
-## Étape 9 bis — Méthode CLR adoptée (17 déc. 2026)
-- **Pourquoi :** les 15 parts d'importation totalisent 100 %. Ce sont des données compositionnelles, pour lesquelles la littérature (Aitchison ; Godichon-Baggioni et al., cf. `docs/references.md`) recommande la transformation CLR (log-ratio centré) avant un k-means.
-- **Variables :** CLR des 15 parts + log PIB/hab. et log population standardisés (`src/aer/features.py`). L'ancienne méthode (z-scores) est conservée pour comparaison (`step08_features_zscore.csv`).
-- **Choix de k avec la CLR** (`step09_k_selection.csv`) : silhouette, Calinski-Harabasz et stabilité sont maximales pour k = 2 (0,24 ; 13,5 ; 0,90), mais ce découpage oppose surtout grandes et petites économies. **k = 3 est retenu** : c'est le plus grand k qui reste stable (0,78, contre 0,54 pour k = 4) et celui où k-means et Ward s'accordent le mieux (0,84).
-- **Comparaison des méthodes (k = 3) :** silhouette 0,19 avec la CLR contre 0,12 avec les z-scores ; stabilité 0,78 contre 0,54. Accord entre les deux solutions : 0,62. Sans HS 71 : accord de 1,00.
-- **Groupes finaux** (profils = « × fois la part typique », `step09_profiles.csv`) :
-  1. **30 pays**, grands pays en développement (Afrique de l'Ouest, de l'Est, Sahel) : engrais ×2,1, céréales, huiles et pharmacie ×1,1 ; revenus plus bas, populations plus grandes ;
-  2. **17 pays**, revenu intermédiaire (Afrique australe, Maghreb, Égypte, pétroliers) : autres produits manufacturés ×1,5, textiles ×1,3, machines ×1,2 ; engrais et huiles ×0,6 ;
-  3. **7 pays**, petits États insulaires et ports (Cap-Vert, Comores, Djibouti, Sao Tomé, Seychelles + Guinée équatoriale et Somalie rattachées) : alimentation ×2,4, huiles ×2,1, véhicules ×1,7 ; engrais ×0,1.
-- **Changements par rapport aux z-scores :** le Niger (auparavant à la frontière, silhouette -0,04) et l'Afrique de l'Ouest côtière (Bénin, Mauritanie, Gambie, Liberia) rejoignent le groupe 1 ; les îles forment leur propre groupe ; l'Égypte rejoint le groupe 2.
-- **Rattachements incertains** (marge < 0,25) : Tchad, Guinée-Bissau, Somalie, Soudan du Sud.
+- **Главный поставщик по странам:**
+  - ЕС — в 24 странах;
+  - Китай — в 9;
+  - ЮАР — в 7 (её соседи в Южной Африке);
+  - в 3 случаях — соседняя африканская страна (Сенегал → Мали, Камерун → ЦАР, Кот-д'Ивуар → Либерия).
 
-## Étape 10 — Interprétation des groupes (17 déc. 2026)
-- **Noms** (`src/aer/groups.py`), en français, russe et anglais :
-  1. Marchés agricoles en développement — Развивающиеся аграрные рынки — Developing agrarian markets ;
-  2. Économies diversifiées à revenu intermédiaire — Диверсифицированные экономики со средним уровнем дохода — Diversified middle-income economies ;
-  3. Petits États insulaires et portuaires — Малые островные и портовые государства — Small island and port states.
-- **Chiffres clés** (`step10_groups.csv`, notebook `10_interpretation.ipynb`) :
-  - G1 : 30 pays, ≈ 830 M d'habitants, 195 Md $ d'importations/an, PIB/hab. médian ≈ 910 $. Premier fournisseur : la Chine (18 %). Russie : 1,6 % de part de marché, 10ᵉ fournisseur ;
-  - G2 : 17 pays, ≈ 560 M d'habitants, 417 Md $/an, PIB/hab. médian ≈ 3 700 $. Premier fournisseur : l'UE (30 %). Russie : 2,1 %, 9ᵉ fournisseur, dont 46 % des ventes vers la seule Égypte ;
-  - G3 : 7 pays, ≈ 22 M d'habitants, 15 Md $/an. Premiers fournisseurs : l'UE (30 %) et les Émirats (13 %). Russie : 0,1 %, quasi absente.
-- **Décalage clé pour l'étape 11 :** le G1 importe deux fois plus d'engrais que la moyenne, mais la Russie ne lui en vend que ≈ 0,4 Md $/an.
-- **Membres limites** (`step10_borderline.csv`) : Angola, Nigeria, Congo (pétroliers), Égypte (grand pays agricole à revenu intermédiaire), Centrafrique (aide internationale), Lesotho (union douanière avec l'Afrique du Sud), Côte d'Ivoire ; rattachements miroir incertains : Tchad, Guinée-Bissau, Somalie, Soudan du Sud.
-- **Texte russe** prêt pour le rapport : notebook 10, section 6.
+## Этап 8. Подготовка признаков (17.12.2026)
+- **Матрица для кластеризации:** 54 страны × 17 признаков (`src/aer/features.py`, скрипт `step08_features.py`, ноутбук `08_features.ipynb`):
+  - 15 долей импорта — основа НИРС;
+  - логарифм ВВП на душу населения (уровень дохода);
+  - логарифм численности населения (размер рынка).
+- **Исключены:**
+  - рост ВВП — слишком искажён пандемией COVID-19;
+  - импорт в % ВВП — искажён транзитом.
+- **Первый вариант преобразования (z-оценки).** Каждый признак стандартизирован, значения ограничены диапазоном ±3. Ограничение затронуло 12 значений, например Джибути/масла (z = 5,9), Ботсвана/металлы (z = 5,1).
+- **Метод главных компонент (диагностика):** 2 компоненты объясняют ≈ 40 % дисперсии, для 80 % нужно 8. Информация распределена между многими признаками, поэтому графического анализа недостаточно, нужна кластеризация.
+- **Влияние главы 71:** без неё сильнее всего смещаются Ботсвана (алмазы), Уганда и Руанда (вероятно, транзит золота).
+- Основной метод на этапе 9 bis заменён на CLR (см. ниже).
+
+## Этап 9. Кластеризация (17.12.2026)
+- **Обнаружено и устранено смещение зеркальных данных.** Первое решение по всем 54 странам выделяло группу «мало топлива, много текстиля». В неё попали 8 из 11 стран с зеркальными данными.
+  - Сравнение прямых и зеркальных данных проведено по 5 контрольным странам: Бенин, Джибути, Гана, Кения, ЮАР.
+  - Зеркальные данные **занижают** долю топлива (медианный поправочный коэффициент 1,92) и удобрений (1,87).
+  - Они же **завышают** долю текстиля (0,28) и прочих товаров (0,61).
+  - Вероятные причины: нефть продаётся через трейдеров третьих стран, и конечный пункт назначения не указывается; потребительские товары идут транзитом и через неформальную торговлю.
+- **Корректировка:**
+  - на этапе 6 зеркальные доли умножаются на медианный коэффициент по группе и перенормируются (`step06_mirror_calibration.csv`). Ливия исключена из контрольных стран: её «прямые» данные совпадают с зеркальными;
+  - на этапе 8 стандартизация рассчитывается только по странам с прямыми данными;
+  - модель обучается на **43 странах с прямыми данными**. 11 стран с зеркальными данными затем **отнесены** к ближайшему центру. Отнесение считается неуверенным, если запас (margin) < 0,25.
+- **Алгоритм:** k-means с 1000 случайных начальных точек. При таком числе запусков решение каждый раз одно и то же, то есть результат воспроизводим.
+
+## Этап 9 bis. Переход к преобразованию CLR (17.12.2026)
+- **Обоснование.** 15 долей импорта в сумме дают 100 %: это композиционные данные. Для них литература (Aitchison; Godichon-Baggioni и др., см. `docs/references.md`) рекомендует перед k-means центрированное логарифмическое преобразование отношений (CLR).
+- **Признаки:**
+  - CLR 15 долей;
+  - стандартизированные логарифмы ВВП на душу и численности населения.
+  - Прежний вариант (z-оценки) сохранён для сравнения: `step08_features_zscore.csv`.
+- **Выбор числа кластеров** (`step09_k_selection.csv`, ноутбук `09_clustering.ipynb`):
+  - при k = 2 силуэт, индекс Калинского–Харабаша и устойчивость максимальны (0,24; 13,5; 0,90), но такое разбиение разделяет в основном крупные и малые экономики;
+  - **принято k = 3**: это наибольшее k, при котором решение остаётся устойчивым (0,78 против 0,54 при k = 4), и согласие k-means с методом Уорда максимально (ARI 0,84).
+- **Сравнение методов при k = 3:**
+
+  | Показатель | CLR | z-оценки |
+  |---|---|---|
+  | Силуэт | 0,19 | 0,12 |
+  | Устойчивость (бутстрэп, ARI) | 0,78 | 0,54 |
+
+  Согласие двух решений — 0,62. Без главы 71 решение не меняется (ARI 1,00), поэтому глава 71 сохранена.
+- **Ограничение:** значения силуэта невысоки. Страны образуют континуум, и кластеры следует трактовать как типовые профили, а не как чётко разделённые блоки.
+- **Изменения по сравнению с z-оценками:**
+  - Нигер и прибрежные страны Западной Африки (Бенин, Мавритания, Гамбия, Либерия) перешли в кластер 1;
+  - островные государства выделились в отдельный кластер;
+  - Египет перешёл в кластер 2.
+- **Неуверенные отнесения:** Чад, Гвинея-Бисау, Сомали, Южный Судан.
+
+## Этап 10. Интерпретация кластеров (17.12.2026)
+- **Названия** (`src/aer/groups.py`):
+  1. Развивающиеся аграрные рынки (Developing agrarian markets);
+  2. Диверсифицированные экономики со средним уровнем дохода (Diversified middle-income economies);
+  3. Малые островные и портовые государства (Small island and port states).
+- **Профили** («во сколько раз доля выше типичной», `step09_profiles.csv`):
+  1. **30 стран** — Западная и Восточная Африка, Сахель. Удобрения ×2,1; зерно, масла и фармацевтика ×1,1. Доход ниже, население больше.
+  2. **17 стран** — Южная Африка, Магриб, Египет, нефтедобывающие страны. Прочие промышленные товары ×1,5, текстиль ×1,3, машины ×1,2; удобрения и масла ×0,6.
+  3. **7 стран** — Кабо-Верде, Коморы, Джибути, Сан-Томе и Принсипи, Сейшелы, а также отнесённые Экваториальная Гвинея и Сомали. Продовольствие ×2,4, масла ×2,1, транспортные средства ×1,7; удобрения ×0,1.
+- **Ключевые показатели** (`step10_groups.csv`, ноутбук `10_interpretation.ipynb`):
+
+  | | Кластер 1 | Кластер 2 | Кластер 3 |
+  |---|---|---|---|
+  | Население | ≈ 830 млн | ≈ 560 млн | ≈ 22 млн |
+  | Импорт, млрд долл. в год | 195 | 417 | 15 |
+  | Медианный ВВП на душу, долл. | ≈ 910 | ≈ 3 700 | ≈ 3 000 |
+  | Главный поставщик | Китай (18 %) | ЕС (30 %) | ЕС (30 %), ОАЭ (13 %) |
+  | Доля России | 1,6 % (10-е место) | 2,1 % (9-е место) | 0,1 % |
+
+  В кластере 2 46 % продаж России приходится на один Египет.
+- **Ключевое несоответствие для этапа 11:** кластер 1 импортирует удобрений вдвое больше среднего, но Россия поставляет ему лишь ≈ 0,4 млрд долл. в год.
+- **Пограничные страны** (`step10_borderline.csv`):
+  - Ангола, Нигерия, Конго — нефтедобывающие страны;
+  - Египет — крупная аграрная страна со средним доходом;
+  - ЦАР — импорт зависит от международной помощи;
+  - Лесото — таможенный союз с ЮАР;
+  - Кот-д'Ивуар.
+- **Текст для отчёта:** ноутбук 10, раздел 6.

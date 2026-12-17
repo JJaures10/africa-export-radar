@@ -49,30 +49,6 @@ T = {
         "islands": "Островные страны (нет на карте)",
         "fit": "Соответствие", "product": "Товар", "bn": "млрд $",
     },
-    "fr": {
-        "title": "Radar des opportunités d'export de la Russie en Afrique",
-        "subtitle": "Regroupement des pays africains par structure d'importation · НИРС",
-        "mock": "MAQUETTE — toutes les données sont fictives et servent uniquement au design",
-        "lang": "Langue", "method": "Méthode", "kmeans": "K-means", "ward": "Hiérarchique (Ward)",
-        "k": "Nombre de groupes", "countries": "Pays", "groups": "Groupes",
-        "silhouette": "Silhouette", "best_product": "Meilleure combinaison",
-        "tab_map": "🗺️ Carte", "tab_groups": "🧩 Groupes", "tab_products": "🎯 Produits russes",
-        "tab_method": "🔬 Méthode",
-        "group": "Groupe", "imports": "Importations", "top_imports": "Principales importations",
-        "country_card": "Fiche pays", "pick_country": "Choisir un pays",
-        "share": "Part des importations", "vs_avg": "Moyenne Afrique",
-        "gdp_pc": "PIB/hab., $", "pop": "Population, M", "growth": "Croiss. imports",
-        "pick_group": "Choisir un groupe", "members": "Pays du groupe",
-        "profile": "Profil d'importation : groupe vs Afrique", "recommend": "Produits russes prioritaires",
-        "fit_title": "Adéquation « groupe × produit » (0–100)",
-        "fit_help": "Sur-importation du produit par le groupe × compétitivité de la Russie (RCA)",
-        "rca_title": "Avantage comparatif révélé de la Russie (RCA)",
-        "pca_title": "Les pays en 2D (analyse en composantes principales)",
-        "dendro_title": "Dendrogramme (méthode de Ward)",
-        "quality_title": "Qualité du regroupement selon le nombre de groupes",
-        "islands": "Pays insulaires (absents de la carte)",
-        "fit": "Adéquation", "product": "Produit", "bn": "Md $",
-    },
     "en": {
         "title": "Russia's Export Opportunity Radar in Africa",
         "subtitle": "Clustering African countries by import structure · research project",
@@ -125,8 +101,8 @@ df, rca, geo = load()
 PRODUCT_COLS = rca["product"].tolist()
 
 with st.sidebar:
-    lang = st.radio("🌐", ["ru", "fr", "en"], horizontal=True,
-                    format_func=lambda x: {"ru": "Русский", "fr": "Français", "en": "English"}[x])
+    lang = st.radio("🌐", ["ru", "en"], horizontal=True,
+                    format_func=lambda x: {"ru": "Русский", "en": "English"}[x])
     t = T[lang]
     method = st.radio(t["method"], ["kmeans", "ward"], format_func=lambda m: t[m])
     k = st.slider(t["k"], 3, 7, 5)
