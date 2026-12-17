@@ -22,6 +22,7 @@ KEEP = {
     "reporterDesc": "its name",
     "flowCode": "M = import, X = export",
     "partnerCode": "trading partner (0 = World, i.e. all partners together)",
+    "partnerISO": "partner ISO-3 code",
     "partnerDesc": "partner name",
     "period": "year",
     "cmdCode": "product code (HS)",
@@ -43,7 +44,7 @@ def get_trade(
     reporter: int | str | None,
     period: int | str,
     flow: str = "M",
-    partner: int | str = 0,
+    partner: int | str | None = 0,
     cmd: str = "AG2",
     retries: int = 4,
 ) -> pd.DataFrame:
@@ -53,7 +54,8 @@ def get_trade(
               or None = every country of the world (used for mirror data)
     period:   year, e.g. 2023
     flow:     "M" imports or "X" exports
-    partner:  0 = World (all partners), or a country code (643 = Russia)
+    partner:  0 = World (all partners together), a country code (643 = Russia),
+              or None = every partner separately
     cmd:      "TOTAL", "AG2" (all 2-digit HS chapters), "AG4", or explicit codes "10,31"
     """
     params = {
@@ -69,6 +71,8 @@ def get_trade(
     }
     if reporter is None:
         del params["reporterCode"]  # no reporter = all reporters
+    if partner is None:
+        del params["partnerCode"]  # no partner = one row per partner
     headers = {"Ocp-Apim-Subscription-Key": get_api_key()}
     last = "unknown error"
     for attempt in range(1, retries + 1):
