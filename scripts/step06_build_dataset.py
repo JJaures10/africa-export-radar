@@ -20,6 +20,8 @@ Writes data/processed/step06_dataset.csv
 
 from __future__ import annotations
 
+import sys
+
 import numpy as np
 import pandas as pd
 
@@ -28,6 +30,9 @@ from aer.countries import africa_table
 from aer.products import CHAPTER_TO_FAMILY, EXCLUDED_CHAPTERS, FAMILY_IDS
 
 YEARS = range(2019, 2024)
+# `--exclude-precious`: build a second version without HS 71 (precious stones and metals)
+EXCLUDE = {71} if "--exclude-precious" in sys.argv else set(EXCLUDED_CHAPTERS)
+SUFFIX = "_noprecious" if EXCLUDE else ""
 MIN_DIRECT_YEARS = 3
 
 africa = africa_table().set_index("iso3")
@@ -53,7 +58,7 @@ missing = set(africa.index) - set(imports["iso3"])
 assert not missing, f"no import data at all for {missing}"
 
 # ---------- 3. average over the years, group chapters into families, compute shares ----------
-imports = imports[~imports["cmdCode"].isin(EXCLUDED_CHAPTERS)]
+imports = imports[~imports["cmdCode"].isin(EXCLUDE)]
 imports["family"] = imports["cmdCode"].map(CHAPTER_TO_FAMILY)
 assert imports["family"].notna().all(), "unknown HS chapter"
 n_years = imports.groupby("iso3")["period"].nunique()
@@ -93,8 +98,9 @@ assert len(dataset) == 54
 assert np.allclose(dataset[share_cols].sum(axis=1), 1.0), "shares must add up to 1"
 assert dataset.drop(columns=["name_ru", "name_fr"]).notna().all().all(), "missing values left"
 
-dataset.round(6).to_csv(DATA_PROCESSED / "step06_dataset.csv")
+dataset.round(6).to_csv(DATA_PROCESSED / f"step06_dataset{SUFFIX}.csv")
 
+print(f"Version: {'without HS 71' if EXCLUDE else 'all chapters'}")
 print(f"Dataset: {dataset.shape[0]} countries × {dataset.shape[1]} columns")
 print(f"Source: {(dataset.source == 'direct').sum()} direct, "
       f"{(dataset.source == 'mirror').sum()} mirror -> {sorted(use_mirror)}")
