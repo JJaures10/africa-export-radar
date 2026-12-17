@@ -26,10 +26,15 @@ def raw_features(dataset: pd.DataFrame) -> pd.DataFrame:
     return shares.join(profile)
 
 
-def standardise(raw: pd.DataFrame, clip: float | None = CLIP) -> pd.DataFrame:
-    z = (raw - raw.mean()) / raw.std()
+def standardise(raw: pd.DataFrame, clip: float | None = CLIP,
+                reference: pd.Index | None = None) -> pd.DataFrame:
+    """z-score. Mean and std are computed on `reference` rows only (default: all rows),
+    so that less reliable countries (mirror data) do not shape the scale."""
+    ref = raw if reference is None else raw.loc[reference]
+    z = (raw - ref.mean()) / ref.std()
     return z.clip(-clip, clip) if clip else z
 
 
 def build_features(dataset: pd.DataFrame, clip: float | None = CLIP) -> pd.DataFrame:
-    return standardise(raw_features(dataset), clip)
+    direct = dataset.index[dataset["source"] == "direct"]
+    return standardise(raw_features(dataset), clip, reference=direct)

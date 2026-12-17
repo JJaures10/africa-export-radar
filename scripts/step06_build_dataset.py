@@ -10,6 +10,10 @@ Decisions (see docs/journal.md):
    HS 71 (precious stones and metals) can be excluded with EXCLUDE_PRECIOUS (aer/products.py).
 4. Imports as % of GDP recomputed for every country from Comtrade (goods only),
    so the indicator is defined the same way everywhere and has no gaps.
+6. Mirror data is BIASED (it under-states fuels, over-states textiles...). Mirror shares are
+   corrected family by family with the median ratio direct/mirror measured on the control
+   countries that have both sources (Libya excluded: its "direct" figures equal the mirror,
+   i.e. they are UN estimates). Factors saved in step06_mirror_calibration.csv.
 5. GDP per capita and growth missing for 2 countries (Eritrea, South Sudan): filled with
    the median of their neighbouring countries, and flagged. (A first try with the countries
    whose import STRUCTURE is the most similar gave Eritrea an implausible ≈ 2,100 $/inhabitant:
@@ -58,15 +62,34 @@ missing = set(africa.index) - set(imports["iso3"])
 assert not missing, f"no import data at all for {missing}"
 
 # ---------- 3. average over the years, group chapters into families, compute shares ----------
+def family_shares(df: pd.DataFrame) -> pd.DataFrame:
+    df = df[~df["cmdCode"].isin(EXCLUDE)].assign(family=lambda x: x["cmdCode"].map(CHAPTER_TO_FAMILY))
+    assert df["family"].notna().all(), "unknown HS chapter"
+    v = (df.groupby(["iso3", "family"])["value"].sum().unstack(fill_value=0)
+         .reindex(columns=FAMILY_IDS, fill_value=0))
+    return v.div(v.sum(axis=1), axis=0)
+
+
 imports = imports[~imports["cmdCode"].isin(EXCLUDE)]
-imports["family"] = imports["cmdCode"].map(CHAPTER_TO_FAMILY)
-assert imports["family"].notna().all(), "unknown HS chapter"
 n_years = imports.groupby("iso3")["period"].nunique()
-by_family = (imports.groupby(["iso3", "family"])["value"].sum()
-             .unstack(fill_value=0).reindex(columns=FAMILY_IDS, fill_value=0))
-by_family = by_family.div(n_years, axis=0)              # average per year
-total = by_family.sum(axis=1)
-shares = by_family.div(total, axis=0).add_prefix("share_")
+total = imports.groupby("iso3")["value"].sum() / n_years   # average imports per year
+shares = family_shares(imports)
+
+# ---------- 3b. correct the bias of mirror data ----------
+CONTROL_EXCLUDED = {"LBY"}  # its "direct" data are UN estimates identical to the mirror
+controls = sorted((set(mirror["iso3"]) & set(direct["iso3"])) - CONTROL_EXCLUDED)
+ratios = {}
+for iso in controls:
+    d_, m_ = direct[direct["iso3"] == iso], mirror[mirror["iso3"] == iso]
+    years = set(d_["period"]) & set(m_["period"])         # compare the same years only
+    ratios[iso] = (family_shares(d_[d_["period"].isin(years)]).loc[iso]
+                   / family_shares(m_[m_["period"].isin(years)]).loc[iso])
+ratios = pd.DataFrame(ratios)
+factor = ratios.median(axis=1)
+ratios.assign(factor=factor).round(3).to_csv(DATA_PROCESSED / f"step06_mirror_calibration{SUFFIX}.csv")
+corrected = shares.loc[use_mirror] * factor
+shares.loc[use_mirror] = corrected.div(corrected.sum(axis=1), axis=0)
+shares = shares.add_prefix("share_")
 
 # ---------- 4. economic profile ----------
 wdi = pd.read_csv(DATA_PROCESSED / "step05_wdi.csv", index_col="iso3")

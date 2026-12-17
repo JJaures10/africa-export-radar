@@ -78,3 +78,17 @@ Une entrée par étape : ce qu'on a fait, pourquoi, ce qu'on a appris. Sert de b
 - **Deux versions :** avec et sans HS 71 (`step08_features.csv`, `step08_features_noprecious.csv`).
 - **ACP (diagnostic) :** 2 axes résument 37 % de l'information, il en faut 8 pour 80 %. L'information est répartie entre de nombreuses variables, ce qui justifie le clustering plutôt qu'une lecture graphique. L'axe 1 oppose l'alimentation et les véhicules aux intrants industriels (chimie, plastiques) ; l'axe 2 oppose les pays plus riches importateurs de machines aux importateurs de céréales, huiles et acier.
 - **Effet de HS 71 :** sans ce chapitre, les pays qui bougent le plus sont le Botswana (diamants), puis l'Ouganda et le Rwanda (probablement de l'or en transit). L'effet n'est donc pas limité à un seul pays.
+
+## Étape 9 — Clustering (17 déc. 2026)
+- **Biais du miroir découvert et corrigé.** Une première solution (sur les 54 pays) isolait un groupe « peu de carburants, beaucoup de textiles » qui contenait 8 des 11 pays en données miroir. La comparaison direct/miroir sur 5 pays de contrôle (Bénin, Djibouti, Ghana, Kenya, Afrique du Sud) a montré que le miroir **sous-estime les carburants** (coefficient médian de correction : 1,92) et les engrais (1,87), et **surestime les textiles** (0,28) et les « autres produits » (0,61). Explications probables : pétrole vendu via des négociants de pays tiers, destination finale non déclarée ; transit et commerce informel pour les biens de consommation.
+  - Correction (étape 6) : parts miroir × coefficient médian par famille, puis renormalisation (`step06_mirror_calibration.csv`). La Libye est exclue des contrôles : ses chiffres « directs » sont identiques au miroir (coefficients ≈ 1,00), ce sont des estimations de l'ONU.
+  - Standardisation (étape 8) calculée sur les seuls pays aux données directes.
+  - Clustering sur les **43 pays aux données directes** ; les 11 pays miroir sont ensuite **rattachés** au centre le plus proche, avec une marge de certitude (rattachement incertain si la marge est < 0,25 : Algérie, Érythrée, Libye).
+- **Choix de k** (`step09_k_selection.csv`, notebook `09_clustering.ipynb`) : **k = 3**. k = 2 est le plus stable (0,77) mais trop grossier (28 pays dans un groupe) ; k = 3 est le meilleur compromis : stabilité 0,54, accord k-means/Ward 0,80, accord sans HS 71 0,88, plus petit groupe de 11 pays. À partir de k = 4, la stabilité baisse et apparaissent des groupes de 1 à 4 pays formés autour de valeurs extrêmes (achats de navires ou d'avions).
+- **Méthode :** k-means avec 1 000 départs aléatoires (toujours la même solution, inertie 460,04, donc reproductible).
+- **Robustesse de la solution finale :** accord avec Ward 0,92 ; accord sans HS 71 **1,00**, ce qui clôt la question HS 71 : on le garde.
+- **Limite à écrire :** silhouettes faibles (≈ 0,12). Les pays forment un continuum ; les groupes sont des profils types, pas des blocs séparés.
+- **Les 3 groupes** (noms provisoires, interprétation à l'étape 10) :
+  1. 17 pays, plus riches ou plus intégrés (Afrique australe, Maghreb, pétroliers d'Afrique centrale) : machines et produits manufacturés au-dessus de la moyenne ; carburants, engrais et acier en dessous ;
+  2. 24 pays, grands pays en développement et plus peuplés : engrais, acier, plastiques, chimie, pharmacie ;
+  3. 13 pays, petits pays côtiers et insulaires : alimentation, céréales, carburants, véhicules ; peu de machines et de chimie.
