@@ -61,7 +61,7 @@ pd.DataFrame(sup_rows).round(4).to_csv(P / "step10_group_suppliers.csv", index=F
 
 border = cl[((cl["membership"] == "fitted") & (cl["silhouette"] < BORDERLINE_SILHOUETTE))
             | (cl["uncertain"] == True)]  # noqa: E712
-border = border[["name_fr", "cluster", "membership", "silhouette", "margin"]]
+border = border[["name_en", "name_ru", "cluster", "membership", "silhouette", "margin"]]
 border.round(2).to_csv(P / "step10_borderline.csv")
 
 pd.set_option("display.width", 200)
