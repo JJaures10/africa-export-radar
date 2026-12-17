@@ -1,0 +1,55 @@
+iso3,name_en,name_ru,name_fr,source,cluster,silhouette,membership,distance,margin,uncertain
+DZA,Algeria,Алжир,Algérie,mirror,1,,attached (mirror data),3.925,0.129,True
+AGO,Angola,Ангола,Angola,direct,1,-0.068,fitted,,,
+BEN,Benin,Бенин,Bénin,direct,3,-0.082,fitted,,,
+BWA,Botswana,Ботсвана,Botswana,direct,1,0.063,fitted,,,
+BFA,Burkina Faso,Буркина-Фасо,Burkina Faso,direct,2,0.278,fitted,,,
+BDI,Burundi,Бурунди,Burundi,direct,2,0.298,fitted,,,
+CPV,Cabo Verde,Кабо-Верде,Cap-Vert,direct,3,0.175,fitted,,,
+CMR,Cameroon,Камерун,Cameroun,direct,2,0.268,fitted,,,
+CAF,Central African Rep.,ЦАР,Centrafrique,direct,1,0.072,fitted,,,
+TCD,Chad,Чад,Tchad,mirror,2,,attached (mirror data),4.833,0.435,False
+COM,Comoros,Коморы,Comores,direct,3,0.195,fitted,,,
+COG,Congo,Конго,Congo,direct,1,0.075,fitted,,,
+COD,DR Congo,ДР Конго,RD Congo,direct,2,0.172,fitted,,,
+CIV,Côte d'Ivoire,Кот-д'Ивуар,Côte d'Ivoire,direct,2,0.177,fitted,,,
+DJI,Djibouti,Джибути,Djibouti,direct,3,0.018,fitted,,,
+EGY,Egypt,Египет,Égypte,direct,2,0.183,fitted,,,
+GNQ,Equatorial Guinea,Экв. Гвинея,Guinée équatoriale,mirror,1,,attached (mirror data),4.001,0.687,False
+ERI,Eritrea,Эритрея,Érythrée,mirror,1,,attached (mirror data),4.566,0.028,True
+SWZ,Eswatini,Эсватини,Eswatini,direct,1,0.032,fitted,,,
+ETH,Ethiopia,Эфиопия,Éthiopie,direct,2,0.271,fitted,,,
+GAB,Gabon,Габон,Gabon,direct,1,0.093,fitted,,,
+GMB,Gambia,Гамбия,Gambie,direct,3,0.16,fitted,,,
+GHA,Ghana,Гана,Ghana,direct,2,0.221,fitted,,,
+GIN,Guinea,Гвинея,Guinée,mirror,2,,attached (mirror data),2.529,0.347,False
+GNB,Guinea-Bissau,Гвинея-Бисау,Guinée-Bissau,mirror,3,,attached (mirror data),3.435,1.778,False
+KEN,Kenya,Кения,Kenya,direct,2,0.304,fitted,,,
+LSO,Lesotho,Лесото,Lesotho,direct,1,0.063,fitted,,,
+LBR,Liberia,Либерия,Liberia,direct,3,-0.031,fitted,,,
+LBY,Libya,Ливия,Libye,mirror,3,,attached (mirror data),3.491,0.104,True
+MDG,Madagascar,Мадагаскар,Madagascar,direct,2,0.121,fitted,,,
+MWI,Malawi,Малави,Malawi,direct,2,0.206,fitted,,,
+MLI,Mali,Мали,Mali,direct,2,0.238,fitted,,,
+MRT,Mauritania,Мавритания,Mauritanie,direct,3,0.054,fitted,,,
+MUS,Mauritius,Маврикий,Maurice,direct,1,0.125,fitted,,,
+MAR,Morocco,Марокко,Maroc,direct,1,0.007,fitted,,,
+MOZ,Mozambique,Мозамбик,Mozambique,direct,2,0.197,fitted,,,
+NAM,Namibia,Намибия,Namibie,direct,1,0.021,fitted,,,
+NER,Niger,Нигер,Niger,direct,1,-0.038,fitted,,,
+NGA,Nigeria,Нигерия,Nigeria,direct,1,-0.049,fitted,,,
+RWA,Rwanda,Руанда,Rwanda,direct,2,0.133,fitted,,,
+STP,São Tomé and Príncipe,Сан-Томе и Принсипи,Sao Tomé-et-Principe,direct,3,0.127,fitted,,,
+SEN,Senegal,Сенегал,Sénégal,direct,2,0.177,fitted,,,
+SYC,Seychelles,Сейшелы,Seychelles,direct,3,0.057,fitted,,,
+SLE,Sierra Leone,Сьерра-Леоне,Sierra Leone,mirror,2,,attached (mirror data),4.421,0.404,False
+SOM,Somalia,Сомали,Somalie,mirror,3,,attached (mirror data),4.413,0.714,False
+ZAF,South Africa,ЮАР,Afrique du Sud,direct,1,0.108,fitted,,,
+SSD,South Sudan,Южный Судан,Soudan du Sud,mirror,3,,attached (mirror data),4.353,0.653,False
+SDN,Sudan,Судан,Soudan,mirror,2,,attached (mirror data),3.973,0.532,False
+TZA,Tanzania,Танзания,Tanzanie,direct,2,0.312,fitted,,,
+TGO,Togo,Того,Togo,direct,2,0.166,fitted,,,
+TUN,Tunisia,Тунис,Tunisie,direct,1,-0.039,fitted,,,
+UGA,Uganda,Уганда,Ouganda,direct,2,0.254,fitted,,,
+ZMB,Zambia,Замбия,Zambie,direct,2,0.222,fitted,,,
+ZWE,Zimbabwe,Зимбабве,Zimbabwe,direct,2,0.275,fitted,,,

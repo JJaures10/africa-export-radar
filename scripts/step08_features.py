@@ -1,5 +1,7 @@
 """Step 8 — Build the clustering matrix (54 countries × 17 standardised variables).
 
+The scale (mean, std) is computed on the 43 countries with direct data only.
+
 Two versions: with all HS chapters, and without HS 71 (precious stones and metals),
 to compare the resulting groups at step 9.
 
@@ -19,10 +21,11 @@ for suffix in ("", "_noprecious"):
     X = build_features(dataset)
     X.round(6).to_csv(DATA_PROCESSED / f"step08_features{suffix}.csv")
 
-    z = (raw - raw.mean()) / raw.std()
+    ref = raw.loc[dataset["source"] == "direct"]
+    z = (raw - ref.mean()) / ref.std()
     clipped = (z.abs() > CLIP).stack()
     print(f"Version {'without HS 71' if suffix else 'all chapters'}: {X.shape[0]} countries × "
           f"{X.shape[1]} variables, {int(clipped.sum())} values clipped at ±{CLIP:g}")
     for (iso, var), _ in clipped[clipped].items():
         print(f"    {iso} {var:<26} z = {z.loc[iso, var]:+.1f}")
-    assert abs(X.mean()).max() < 0.2 and X.notna().all().all()
+    assert X.notna().all().all()
