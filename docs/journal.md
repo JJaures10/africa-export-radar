@@ -92,3 +92,15 @@ Une entrée par étape : ce qu'on a fait, pourquoi, ce qu'on a appris. Sert de b
   1. 17 pays, plus riches ou plus intégrés (Afrique australe, Maghreb, pétroliers d'Afrique centrale) : machines et produits manufacturés au-dessus de la moyenne ; carburants, engrais et acier en dessous ;
   2. 24 pays, grands pays en développement et plus peuplés : engrais, acier, plastiques, chimie, pharmacie ;
   3. 13 pays, petits pays côtiers et insulaires : alimentation, céréales, carburants, véhicules ; peu de machines et de chimie.
+
+## Étape 9 bis — Méthode CLR adoptée (17 déc. 2026)
+- **Pourquoi :** les 15 parts d'importation totalisent 100 %. Ce sont des données compositionnelles, pour lesquelles la littérature (Aitchison ; Godichon-Baggioni et al., cf. `docs/references.md`) recommande la transformation CLR (log-ratio centré) avant un k-means.
+- **Variables :** CLR des 15 parts + log PIB/hab. et log population standardisés (`src/aer/features.py`). L'ancienne méthode (z-scores) est conservée pour comparaison (`step08_features_zscore.csv`).
+- **Choix de k avec la CLR** (`step09_k_selection.csv`) : silhouette, Calinski-Harabasz et stabilité sont maximales pour k = 2 (0,24 ; 13,5 ; 0,90), mais ce découpage oppose surtout grandes et petites économies. **k = 3 est retenu** : c'est le plus grand k qui reste stable (0,78, contre 0,54 pour k = 4) et celui où k-means et Ward s'accordent le mieux (0,84).
+- **Comparaison des méthodes (k = 3) :** silhouette 0,19 avec la CLR contre 0,12 avec les z-scores ; stabilité 0,78 contre 0,54. Accord entre les deux solutions : 0,62. Sans HS 71 : accord de 1,00.
+- **Groupes finaux** (profils = « × fois la part typique », `step09_profiles.csv`) :
+  1. **30 pays**, grands pays en développement (Afrique de l'Ouest, de l'Est, Sahel) : engrais ×2,1, céréales, huiles et pharmacie ×1,1 ; revenus plus bas, populations plus grandes ;
+  2. **17 pays**, revenu intermédiaire (Afrique australe, Maghreb, Égypte, pétroliers) : autres produits manufacturés ×1,5, textiles ×1,3, machines ×1,2 ; engrais et huiles ×0,6 ;
+  3. **7 pays**, petits États insulaires et ports (Cap-Vert, Comores, Djibouti, Sao Tomé, Seychelles + Guinée équatoriale et Somalie rattachées) : alimentation ×2,4, huiles ×2,1, véhicules ×1,7 ; engrais ×0,1.
+- **Changements par rapport aux z-scores :** le Niger (auparavant à la frontière, silhouette -0,04) et l'Afrique de l'Ouest côtière (Bénin, Mauritanie, Gambie, Liberia) rejoignent le groupe 1 ; les îles forment leur propre groupe ; l'Égypte rejoint le groupe 2.
+- **Rattachements incertains** (marge < 0,25) : Tchad, Guinée-Bissau, Somalie, Soudan du Sud.

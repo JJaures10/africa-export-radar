@@ -5,7 +5,12 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 from sklearn.cluster import AgglomerativeClustering, KMeans
-from sklearn.metrics import adjusted_rand_score, davies_bouldin_score, silhouette_score
+from sklearn.metrics import (
+    adjusted_rand_score,
+    calinski_harabasz_score,
+    davies_bouldin_score,
+    silhouette_score,
+)
 
 N_INIT = 1000  # many random starts: k-means then always finds the same (best) solution
 SEED = 0
@@ -43,6 +48,7 @@ def evaluate_k(X: pd.DataFrame, ks=range(2, 9), X_alt: pd.DataFrame | None = Non
             "inertia": km.inertia_,                                   # elbow method
             "silhouette": silhouette_score(X, km.labels_),           # higher = better separated
             "davies_bouldin": davies_bouldin_score(X, km.labels_),   # lower = better
+            "calinski_harabasz": calinski_harabasz_score(X, km.labels_),  # higher = better
             "stability": stability(X, k),
             "agreement_kmeans_ward": adjusted_rand_score(km.labels_, w),
             "smallest_group": int(np.bincount(km.labels_).min()),
@@ -52,6 +58,13 @@ def evaluate_k(X: pd.DataFrame, ks=range(2, 9), X_alt: pd.DataFrame | None = Non
                 km.labels_, kmeans(X_alt, k, n_init=100).labels_)
         rows.append(row)
     return pd.DataFrame(rows).set_index("k")
+
+
+def relabel_by_size(labels: np.ndarray) -> tuple[np.ndarray, dict[int, int]]:
+    """Number groups 0..k-1 from the biggest to the smallest, so the numbering is stable."""
+    order = pd.Series(labels).value_counts().index.tolist()
+    mapping = {old: new for new, old in enumerate(order)}
+    return np.array([mapping[x] for x in labels]), mapping
 
 
 def assign(model: KMeans, X_new: pd.DataFrame) -> pd.DataFrame:

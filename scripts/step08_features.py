@@ -1,11 +1,11 @@
-"""Step 8 — Build the clustering matrix (54 countries × 17 standardised variables).
+"""Step 8 — Build the clustering matrix (54 countries × 17 variables).
 
-The scale (mean, std) is computed on the 43 countries with direct data only.
+Main: CLR of the 15 import shares + 2 standardised profile variables (see src/aer/features.py).
+Also written, for comparison: the former z-score version, and the CLR version without HS 71.
 
-Two versions: with all HS chapters, and without HS 71 (precious stones and metals),
-to compare the resulting groups at step 9.
-
-Writes data/processed/step08_features.csv and step08_features_noprecious.csv
+Writes data/processed/step08_features.csv            (CLR, main)
+       data/processed/step08_features_zscore.csv     (former method)
+       data/processed/step08_features_noprecious.csv (CLR, without HS 71)
 """
 
 from __future__ import annotations
@@ -13,19 +13,17 @@ from __future__ import annotations
 import pandas as pd
 
 from aer.config import DATA_PROCESSED
-from aer.features import CLIP, build_features, raw_features
+from aer.features import build_features
 
-for suffix in ("", "_noprecious"):
-    dataset = pd.read_csv(DATA_PROCESSED / f"step06_dataset{suffix}.csv", index_col="iso3")
-    raw = raw_features(dataset)
-    X = build_features(dataset)
-    X.round(6).to_csv(DATA_PROCESSED / f"step08_features{suffix}.csv")
+data = pd.read_csv(DATA_PROCESSED / "step06_dataset.csv", index_col="iso3")
+data_np = pd.read_csv(DATA_PROCESSED / "step06_dataset_noprecious.csv", index_col="iso3")
 
-    ref = raw.loc[dataset["source"] == "direct"]
-    z = (raw - ref.mean()) / ref.std()
-    clipped = (z.abs() > CLIP).stack()
-    print(f"Version {'without HS 71' if suffix else 'all chapters'}: {X.shape[0]} countries × "
-          f"{X.shape[1]} variables, {int(clipped.sum())} values clipped at ±{CLIP:g}")
-    for (iso, var), _ in clipped[clipped].items():
-        print(f"    {iso} {var:<26} z = {z.loc[iso, var]:+.1f}")
-    assert X.notna().all().all()
+outputs = {
+    "step08_features.csv": build_features(data, "clr"),
+    "step08_features_zscore.csv": build_features(data, "zscore"),
+    "step08_features_noprecious.csv": build_features(data_np, "clr"),
+}
+for name, X in outputs.items():
+    assert X.shape == (54, 17) and X.notna().all().all()
+    X.round(6).to_csv(DATA_PROCESSED / name)
+    print(f"{name:<34} {X.shape[0]} countries × {X.shape[1]} variables")
