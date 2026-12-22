@@ -2,7 +2,7 @@
 
 Identifying Russia's export opportunities in African markets with data science and machine learning.
 
-**Live dashboard:** _link coming soon_ (Russian / English)
+**Live dashboard:** https://africa-export-radar-jj.streamlit.app/ (Russian / English)
 
 | Stage | Question | Method | Status |
 |---|---|---|---|
