@@ -1,0 +1,28 @@
+cluster,supplier,share,name_en,name_ru
+1,EU27,0.1591,European Union,ЕС
+1,CHN,0.183,China,Китай
+1,IND,0.0798,India,Индия
+1,USA,0.0394,USA,США
+1,ARE,0.0624,UAE,ОАЭ
+1,SAU,0.023,Saudi Arabia,Саудовская Аравия
+1,ZAF,0.0677,South Africa,ЮАР
+1,TUR,0.0203,Türkiye,Турция
+1,RUS,0.018,Russian Federation,Россия
+2,EU27,0.3002,European Union,ЕС
+2,CHN,0.1646,China,Китай
+2,IND,0.0493,India,Индия
+2,USA,0.0643,USA,США
+2,ARE,0.0254,UAE,ОАЭ
+2,SAU,0.0358,Saudi Arabia,Саудовская Аравия
+2,ZAF,0.0331,South Africa,ЮАР
+2,TUR,0.0287,Türkiye,Турция
+2,RUS,0.0235,Russian Federation,Россия
+3,EU27,0.2998,European Union,ЕС
+3,CHN,0.1029,China,Китай
+3,IND,0.0883,India,Индия
+3,USA,0.0146,USA,США
+3,ARE,0.1278,UAE,ОАЭ
+3,SAU,0.0523,Saudi Arabia,Саудовская Аравия
+3,ZAF,0.0218,South Africa,ЮАР
+3,TUR,0.0396,Türkiye,Турция
+3,RUS,0.0019,Russian Federation,Россия
