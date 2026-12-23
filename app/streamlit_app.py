@@ -316,7 +316,7 @@ with tab_russia:
         z = h.where(h > 0)
         fig = go.Figure(go.Heatmap(
             z=z.values, x=[GROUPS[k][f"s_{lang}"] for k in h.columns], y=[fname[f] for f in h.index],
-            colorscale=[[0, "#eef2f7"], [1, "#334155"]], zmin=0, zmax=1, showscale=False, xgap=3, ygap=3,
+            colorscale="Blues", zmin=0, zmax=1, showscale=False, xgap=3, ygap=3,
             text=[[num(v, 2) if v > 0 else "" for v in rw] for rw in h.values], texttemplate="%{text}",
             hoverinfo="skip"))
         fig.update_yaxes(autorange="reversed")
@@ -327,7 +327,7 @@ with tab_russia:
     with right:
         st.markdown(f"**{t['rca_title']}**")
         s = strong.sort_values("rca")
-        fig = go.Figure(go.Bar(y=s[f"name_{lang}"], x=s.rca, orientation="h", marker_color="#94a3b8",
+        fig = go.Figure(go.Bar(y=s[f"name_{lang}"], x=s.rca, orientation="h", marker_color="#2563eb",
                                text=[num(v, 1) for v in s.rca], textposition="outside", hoverinfo="skip"))
         fig.update_xaxes(visible=False, range=[0, s.rca.max() * 1.18])
         st.plotly_chart(clean(fig, 300), width="stretch", config=PLOT_CONFIG)
