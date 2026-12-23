@@ -20,7 +20,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "dashboard"
 REPO = "https://github.com/JJaures10/africa-export-radar"
-COLOR = {1: "#c99a45", 2: "#4b6c9e", 3: "#5b9a8b"}
+COLOR = {1: "#f59e0b", 2: "#2563eb", 3: "#10b981"}
 FAMILIES = ["cereals", "fats_oils", "food_other", "fuels", "fertilizers", "pharma", "chemicals",
             "plastics_rubber", "wood_paper", "textiles", "iron_steel", "metals_minerals",
             "machinery", "vehicles", "other"]
