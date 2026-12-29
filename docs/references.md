@@ -15,7 +15,7 @@
 
 ## Méthodes
 - Godichon-Baggioni A., Maugis-Rabusseau C., Rau A. — *Clustering transformed compositional data using K-means* (transformation CLR pour des parts). https://arxiv.org/abs/1704.06150
-- ITC — *Export Potential Assessment Methodology* (offre, demande, facilité des échanges). Base méthodologique pour la ВКР. https://umbraco.exportpotential.intracen.org/media/cklh2pi5/epa-methodology_230627.pdf
+- ITC — *Export Potential Assessment Methodology* (offre, demande, facilité des échanges). Base méthodologique pour la prochaine version (niveau produit). https://umbraco.exportpotential.intracen.org/media/cklh2pi5/epa-methodology_230627.pdf
 - IZA DP 18469 — *Decision Support Model (DSM)* pour la promotion des exportations. https://docs.iza.org/dp18469.pdf
 
 ## Contexte pays

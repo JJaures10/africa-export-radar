@@ -60,12 +60,3 @@ Key terms of the project in English, Russian and French.
 | market fit score | оценка соответствия рынку | score d'adéquation |
 | gravity model | гравитационная модель | modèle de gravité |
 | decision-support system | система поддержки принятия решений (СППР) | système d'aide à la décision |
-
-## Academic
-
-| English | Русский | Français |
-|---|---|---|
-| research project | научно-исследовательская работа студента (НИРС) | projet de recherche |
-| master's thesis | выпускная квалификационная работа (ВКР) | mémoire de master |
-| research log | журнал исследования | journal de recherche |
-| limitation | ограничение | limite |

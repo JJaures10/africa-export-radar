@@ -4,10 +4,10 @@ Identifying Russia's export opportunities in African markets with data science a
 
 **Live dashboard:** https://africa-export-radar-jj.streamlit.app/ (Russian / English)
 
-| Stage | Question | Method | Status |
+| Version | Question | Method | Status |
 |---|---|---|---|
-| Research project (НИРС) | Which African countries have similar import profiles, and what can Russia sell to each group? | CLR + k-means clustering, revealed comparative advantage, fit score | ✅ analysis done |
-| Master's thesis (ВКР) | Where to sell what, how much, and why? | Gravity model + gradient boosting + SHAP | ⏳ planned |
+| v0.1 | Which African countries have similar import profiles, and what can Russia sell to each group? | CLR + k-means clustering, revealed comparative advantage, fit score | ✅ released |
+| v0.2 | Where to sell what, how much, and why, product by product? | Gravity model + gradient boosting + SHAP | ⏳ planned |
 
 ## Key results (2019–2023)
 - **3 groups of African countries** by import structure:
@@ -38,7 +38,7 @@ src/aer/          project code
 
 ## Languages
 - **English:** code, comments, notebooks, README, commits.
-- **Russian:** research log (`docs/journal.md`), university report and presentation (Tomsk Polytechnic University).
+- **Russian:** research log (`docs/journal.md`).
 - **Dashboard:** Russian and English.
 - Terms in all three languages: `docs/glossary.md`.
 

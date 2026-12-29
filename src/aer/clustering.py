@@ -1,4 +1,4 @@
-"""Clustering of African countries by import structure (НИРС), and its quality checks."""
+"""Clustering of African countries by import structure, and its quality checks."""
 
 from __future__ import annotations
 

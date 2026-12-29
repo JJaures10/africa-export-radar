@@ -1,4 +1,4 @@
-"""Africa Export Radar — dashboard of the research project (НИРС).
+"""Africa Export Radar — dashboard.
 
 One story: which groups of African countries exist, and what Russia can sell to each.
 Shows the validated results of steps 3–11 (UN Comtrade + World Bank, 2019–2023).
